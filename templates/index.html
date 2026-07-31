@@ -1,737 +1,340 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MediScan AI — Cancer Detection</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #070b17;
-      --bg-secondary: #08121d;
-      --surface: rgba(10, 18, 35, 0.82);
-      --surface-strong: rgba(7, 11, 23, 0.96);
-      --border: rgba(255, 255, 255, 0.08);
-      --accent: #35d0b8;
-      --accent-strong: #28b79f;
-      --danger: #ff6b6b;
-      --text: #eef2ff;
-      --muted: #8ca3c6;
-      --radius: 26px;
-      --shadow: 0 28px 80px rgba(0, 0, 0, 0.28);
-    }
-
-    body.light-mode {
-      --bg: #f4f7fb;
-      --bg-secondary: #dbe4f4;
-      --surface: rgba(255, 255, 255, 0.88);
-      --surface-strong: rgba(255, 255, 255, 0.98);
-      --border: rgba(14, 31, 60, 0.14);
-      --accent: #2f8efb;
-      --accent-strong: #1d6fd6;
-      --danger: #d4444f;
-      --text: #1f2a40;
-      --muted: #64748b;
-      --shadow: 0 24px 60px rgba(31, 42, 64, 0.10);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: radial-gradient(circle at top left, rgba(53, 208, 184, 0.14), transparent 24%),
-                  radial-gradient(circle at bottom right, rgba(255, 102, 102, 0.12), transparent 22%),
-                  linear-gradient(180deg, var(--bg) 0%, var(--bg-secondary) 100%);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      display: flex;
-      justify-content: center;
-      padding: 32px;
-    }
-
-    .page {
-      width: 100%;
-      max-width: 1180px;
-    }
-
-    header {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      margin-bottom: 26px;
-      padding: 22px 26px;
-      border-radius: 30px;
-      background: rgba(9, 14, 29, 0.90);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(18px);
-    }
-
-    .brand {
-      width: 50px;
-      height: 50px;
-      border-radius: 18px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, var(--accent), #22a58e);
-      color: #07101d;
-      font-size: 1.2rem;
-      font-weight: 700;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
-    }
-
-    .brand-title {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .brand-title h1 {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.8rem;
-      margin: 0;
-      letter-spacing: -0.03em;
-    }
-
-    .brand-title p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .badge {
-      margin-left: auto;
-      padding: 8px 18px;
-      background: rgba(61, 217, 179, 0.14);
-      border: 1px solid rgba(61, 217, 179, 0.24);
-      border-radius: 999px;
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-    }
-
-    .theme-toggle {
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 999px;
-      padding: 12px 18px;
-      background: rgba(255,255,255,0.05);
-      color: var(--text);
-      cursor: pointer;
-      font-size: 0.92rem;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .theme-toggle:hover {
-      transform: translateY(-1px);
-      background: rgba(255,255,255,0.10);
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 28px;
-    }
-
-    @media (max-width: 980px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(20px);
-      overflow: hidden;
-    }
-
-    .panel-body {
-      padding: 28px;
-    }
-
-    .panel-title {
-      margin: 0 0 18px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-    }
-
-    .section-heading {
-      margin: 0;
-      font-size: 1.6rem;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
-
-    .subtext {
-      margin-top: 10px;
-      color: var(--muted);
-      line-height: 1.7;
-      max-width: 640px;
-    }
-
-    .form-row {
-      display: grid;
-      gap: 18px;
-      margin-top: 24px;
-    }
-
-    .select-row {
-      margin-top: 12px;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 10px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    select,
-    input[type='file'] {
-      width: 100%;
-      border-radius: 18px;
-      border: 1px solid rgba(255,255,255,0.08);
-      background: rgba(255,255,255,0.04);
-      color: var(--text);
-      padding: 14px 16px;
-      font-size: 0.96rem;
-      outline: none;
-    }
-
-    select {
-      appearance: none;
-      cursor: pointer;
-    }
-
-    .upload-zone {
-      border: 2px dashed rgba(255,255,255,0.14);
-      border-radius: 24px;
-      min-height: 220px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      padding: 30px 20px;
-      text-align: center;
-      color: var(--muted);
-      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
-      position: relative;
-      background: rgba(255,255,255,0.025);
-    }
-
-    .upload-zone:hover,
-    .upload-zone.dragover {
-      transform: translateY(-2px);
-      border-color: rgba(61, 217, 179, 0.75);
-      background: rgba(61, 217, 179, 0.08);
-    }
-
-    .upload-zone p {
-      margin: 0;
-      font-size: 0.95rem;
-      line-height: 1.7;
-    }
-
-    .upload-icon {
-      width: 68px;
-      height: 68px;
-      border-radius: 18px;
-      display: grid;
-      place-items: center;
-      background: rgba(61, 217, 179, 0.16);
-      color: var(--accent);
-      font-size: 1.6rem;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05);
-    }
-
-    #preview-wrap {
-      display: none;
-      position: relative;
-      border-radius: 24px;
-      overflow: hidden;
-      margin-top: 20px;
-      border: 1px solid rgba(255,255,255,0.08);
-      background: rgba(255,255,255,0.04);
-    }
-
-    #preview-img {
-      width: 100%;
-      display: block;
-    }
-
-    .remove-btn {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(0, 0, 0, 0.55);
-      color: #fff;
-      cursor: pointer;
-      font-size: 16px;
-      display: grid;
-      place-items: center;
-      transition: transform 0.2s ease;
-    }
-
-    .remove-btn:hover {
-      transform: scale(1.05);
-    }
-
-    .btn-analyse {
-      margin-top: 16px;
-      width: 100%;
-      border: none;
-      border-radius: 18px;
-      padding: 16px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
-      color: #07101d;
-      font-weight: 700;
-      font-size: 1rem;
-      cursor: pointer;
-      box-shadow: 0 20px 50px rgba(53, 208, 184, 0.18);
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-
-    .btn-analyse:hover:not(:disabled) {
-      transform: translateY(-2px);
-    }
-
-    .btn-analyse:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
-
-    .status-card,
-    .info-card {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 22px;
-      padding: 20px;
-    }
-
-    .status-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 24px;
-    }
-
-    .status-label {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-    }
-
-    .status-value {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    #results {
-      display: none;
-      animation: fadeInUp 0.48s ease both;
-    }
-
-    .upload-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 12px 18px;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 20px;
-      margin-top: 16px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .upload-meta span {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .status-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.08);
-      color: var(--text);
-      font-size: 0.82rem;
-      letter-spacing: 0.04em;
-    }
-
-    .result-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .result-label {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.9rem;
-      margin: 0;
-      line-height: 1.05;
-    }
-
-    .risk-badge {
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .risk-High { background: rgba(255, 107, 107, 0.16); color: #ffcdcd; }
-    .risk-Moderate { background: rgba(255, 180, 80, 0.16); color: #ffe6b5; }
-    .risk-Low { background: rgba(61, 217, 179, 0.16); color: #c8ffee; }
-
-    .gauge-wrap {
-      display: grid;
-      gap: 20px;
-      margin-top: 22px;
-    }
-
-    .gauge-circle {
-      width: 108px;
-      height: 108px;
-      margin: 0 auto;
-      position: relative;
-    }
-
-    .gauge-circle svg { transform: rotate(-90deg); }
-
-    .gauge-text {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .gauge-pct {
-      font-size: 1.25rem;
-      font-weight: 700;
-    }
-
-    .gauge-sub {
-      font-size: 0.72rem;
-      color: var(--muted);
-      letter-spacing: 0.08em;
-    }
-
-    .chart-card {
-      margin-top: 24px;
-      border-radius: 24px;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.08);
-      padding: 18px 20px 16px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    #confidenceChart {
-      width: 100%;
-      max-width: 260px;
-      height: 260px;
-      margin: 0 auto;
-    }
-
-    .bar-row {
-      margin-top: 22px;
-      display: grid;
-      gap: 16px;
-    }
-
-    .bar-title {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    .bar-track {
-      height: 12px;
-      background: rgba(255,255,255,0.06);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.8s ease;
-    }
-
-    .bar-mal { background: linear-gradient(90deg, #ff6b6b, #ff9a9a); }
-    .bar-ben { background: linear-gradient(90deg, #35d0b8, #22a592); }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 24px;
-    }
-
-    .info-item {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 20px;
-      padding: 18px;
-    }
-
-    .info-item .label {
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 8px;
-    }
-
-    .info-item .value {
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
-
-    #gradcam-card {
-      display: none;
-      margin-top: 24px;
-    }
-
-    .gradcam-caption {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 14px;
-      line-height: 1.7;
-    }
-
-    .no-result {
-      margin-top: 14px;
-      color: var(--muted);
-      line-height: 1.8;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      padding-top: 20px;
-    }
-
-    .footer {
-      margin-top: 32px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-
-    .demo-note {
-      display: inline-flex;
-      gap: 10px;
-      align-items: center;
-      padding: 14px 18px;
-      border-radius: 18px;
-      background: rgba(255, 166, 48, 0.10);
-      border: 1px solid rgba(255, 166, 48, 0.16);
-      color: #ffd99e;
-      font-size: 0.92rem;
-      line-height: 1.5;
-    }
-  </style>
+  <title>MediScan AI — Advanced Cancer Diagnostic Portal</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 <body>
-  <div class="page">
-    <header>
-      <div class="brand">M</div>
-      <div class="brand-title">
-        <h1>MediScan AI</h1>
-        <p>Modern cancer detection interface with fast image review.</p>
+  <div class="page-container">
+    <!-- Navigation Header -->
+    <header class="header-bar">
+      <a href="/" class="brand-section">
+        <div class="brand-logo">
+          <i class="fa-solid fa-dna"></i>
+        </div>
+        <div class="brand-info">
+          <h1>MediScan AI</h1>
+          <p>Next-Gen Cancer Detection & Explainable AI Visualizer</p>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="themeToggle" type="button">
+          <i class="fa-solid fa-moon"></i> <span>Dark Mode</span>
+        </button>
+        <a class="nav-link active" href="/"><i class="fa-solid fa-stethoscope"></i> Diagnostic Portal</a>
+        {% if session.get('doctor_logged_in') %}
+          <a class="nav-link" href="/dashboard"><i class="fa-solid fa-user-doctor"></i> Doctor Dashboard</a>
+          <a class="nav-link" href="/logout" style="color: var(--danger);"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        {% else %}
+          <a class="nav-link" href="/login"><i class="fa-solid fa-user-doctor"></i> Doctor Login</a>
+        {% endif %}
       </div>
-      <button class="theme-toggle" id="themeToggle" type="button">🌙 Dark Mode</button>
-      <a class="badge" href="/dashboard" style="text-decoration:none; color: var(--accent);">Doctor Dashboard</a>
     </header>
 
-    <div class="layout">
-      <div class="panel">
-        <div class="panel-body">
-          <p class="panel-title">Upload Medical Image</p>
-          <h2 class="section-heading">Inspect your scan in seconds.</h2>
-          <p class="subtext">Upload a medical image and the AI will classify the cancer type, confidence and risk score. The interface is designed for clarity and speed.</p>
+    <!-- Main Grid: Left Upload & Details / Right Diagnostics & Results -->
+    <div class="main-grid">
+      
+      <!-- Panel Left: Input Form & File Upload -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <span class="panel-tag">Medical Image Intake</span>
+          <h2 class="panel-heading">Upload Medical Scan</h2>
+          <p class="panel-subtext">Upload MRI, CT, or Dermoscopy scans for deep ensemble classification & Grad-CAM analysis.</p>
+        </div>
 
-          <div class="demo-note">
-            ⚠️ Demo mode: If the backend model is not trained, predictions may be illustrative.
+        <div class="panel-body">
+          <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 12px 18px; border-radius: var(--radius-sm); margin-bottom: 20px;">
+            <div style="display: flex; align-items: center; gap: 10px; overflow: hidden;">
+              <i class="fa-solid fa-file-medical text-accent" style="font-size: 1.2rem;"></i>
+              <span id="file-name" style="font-size: 0.9rem; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; overflow: hidden;">No image selected yet</span>
+            </div>
+            <span class="badge badge-success" id="status-chip">Ready for Auto-Scan</span>
           </div>
 
-          <div class="form-row">
-            <div class="upload-meta">
-              <span id="file-name">No image selected yet</span>
-              <span class="status-chip" id="status-chip">Ready for automatic analysis</span>
+          <!-- Patient Information Fields -->
+          <div class="form-group">
+            <label class="form-label"><i class="fa-solid fa-hospital-user"></i> Patient Metadata & Appointment Schedule <span style="color: var(--danger);">*</span></label>
+            <div class="form-row-2">
+              <input id="patientName" type="text" class="form-input" placeholder="Patient Full Name *" required />
+              <input id="patientAge" type="number" min="1" max="120" class="form-input" placeholder="Age (e.g. 45) *" required />
             </div>
-
-            <div class="patient-details">
-              <p class="panel-title">Patient Details</p>
-              <div class="form-grid">
-                <input id="patientName" type="text" placeholder="Patient name" />
-                <input id="patientAge" type="number" min="0" placeholder="Age" />
-                <select id="patientGender">
-                  <option value="">Gender</option>
-                  <option value="Female">Female</option>
-                  <option value="Male">Male</option>
-                  <option value="Other">Other</option>
-                </select>
-                <input id="patientId" type="text" placeholder="Patient ID (optional)" />
+            <div class="form-row-2" style="margin-top: 12px;">
+              <select id="patientGender" class="form-select" required>
+                <option value="">Select Gender *</option>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Other">Other</option>
+              </select>
+              <input id="patientId" type="text" class="form-input" placeholder="Patient ID *" required />
+            </div>
+            <div class="form-row-2" style="margin-top: 12px;">
+              <input id="patientEmail" type="email" class="form-input" placeholder="Patient Email *" required />
+            </div>
+            <div class="form-row-2" style="margin-top: 12px;">
+              <div>
+                <label style="display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px;"><i class="fa-regular fa-calendar-days text-accent"></i> Last Visit Date</label>
+                <input id="lastVisitDate" type="date" class="form-input" style="width: 100%; color-scheme: dark;" />
+              </div>
+              <div>
+                <label style="display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px;"><i class="fa-solid fa-calendar-check text-accent"></i> Next Visit Date (Auto if blank)</label>
+                <input id="nextVisitDate" type="date" class="form-input" style="width: 100%; color-scheme: dark;" />
               </div>
             </div>
-
-            <div class="upload-zone" id="drop-zone">
-              <div class="upload-icon">🩻</div>
-              <p><strong>Click to upload</strong> or drag & drop your scan here.</p>
-              <p>Automatic cancer type detection is enabled.</p>
-              <input type="file" id="file-input" accept="image/*" />
-            </div>
-
-            <div id="preview-wrap">
-              <img id="preview-img" src="" alt="Preview" />
-              <button class="remove-btn" id="remove-btn" type="button">✕</button>
-            </div>
-
-            <button class="btn-analyse" id="analyse-btn" type="button" disabled>
-              <div class="spinner" id="spinner"></div>
-              <span id="btn-text">🔍 Analyse Image</span>
-            </button>
           </div>
+
+          <!-- Drag and Drop Zone -->
+          <div class="form-group">
+            <label class="form-label"><i class="fa-solid fa-cloud-arrow-up"></i> Scan Upload Zone</label>
+            <div class="upload-zone" id="drop-zone">
+              <div class="upload-icon-box">
+                <i class="fa-solid fa-x-ray"></i>
+              </div>
+              <div class="upload-title">Click or Drag & Drop Medical Image</div>
+              <div class="upload-hint">Supports PNG, JPG, JPEG (Brain MRI, Lung CT, Breast Ultrasound, Skin Lesions)</div>
+              <input type="file" id="file-input" accept="image/*" style="display: none;" />
+            </div>
+
+            <!-- Preview Image Card -->
+            <div class="preview-container" id="preview-wrap">
+              <img id="preview-img" src="" alt="Scan Preview" />
+              <button class="preview-remove-btn" id="remove-btn" type="button" title="Remove image">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Action Button -->
+          <button class="btn btn-primary btn-block" id="analyse-btn" type="button" disabled>
+            <i class="fa-solid fa-microscope" id="btn-icon"></i>
+            <span id="btn-text">Run Diagnostic Analysis</span>
+          </button>
+
+          <!-- History Section -->
+          <div style="margin-top: 32px; border-top: 1px solid var(--border); padding-top: 24px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+              <h4 style="font-size: 1rem; font-weight: 700;"><i class="fa-solid fa-clock-rotate-left"></i> Prediction History</h4>
+              <button class="btn btn-secondary" id="clear-history-btn" type="button" style="padding: 6px 12px; font-size: 0.78rem;">Clear</button>
+            </div>
+            <div id="history-list">
+              <p style="color: var(--muted); font-size: 0.85rem;">No recent history logged in this browser session.</p>
+            </div>
+          </div>
+
         </div>
       </div>
 
-      <div class="panel" id="results">
-        <div class="panel-body">
-          <p class="panel-title">Analysis Results</p>
-          <div class="result-header">
-            <h2 class="result-label" id="result-label">Awaiting upload</h2>
-            <div class="risk-badge risk-Low" id="risk-badge">Risk: N/A</div>
-          </div>
+      <!-- Panel Right: Results & Grad-CAM Visualizer -->
+      <div>
+        
+        <!-- Loading State Spinner -->
+        <div class="panel-card scanning-loader" id="spinner">
+          <div class="radar-spinner"></div>
+          <div class="scanning-text">Analyzing Image Layers...</div>
+          <div class="scanning-subtext">Running ensemble neural network & computing Grad-CAM feature attention map</div>
+        </div>
 
-          <div class="gauge-wrap">
-            <div class="gauge-circle">
-              <svg width="108" height="108" viewBox="0 0 90 90">
-                <circle cx="45" cy="45" r="38" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="9" />
-                <circle cx="45" cy="45" r="38" fill="none" id="gauge-arc" stroke="var(--accent)" stroke-width="9" stroke-dasharray="239" stroke-dashoffset="239" stroke-linecap="round" />
-              </svg>
-              <div class="gauge-text">
-                <span class="gauge-pct" id="gauge-pct">0%</span>
-                <span class="gauge-sub">CONFIDENCE</span>
-              </div>
+        <!-- Initial Placeholder Card -->
+        <div class="panel-card" id="no-result-card">
+          <div class="panel-header">
+            <span class="panel-tag">Awaiting Intake</span>
+            <h2 class="panel-heading">Diagnostic Results Panel</h2>
+            <p class="panel-subtext">Upload a scan on the left to view neural network classification, severity scoring, and heatmaps.</p>
+          </div>
+          <div class="panel-body" style="text-align: center; padding: 48px 28px;">
+            <div style="width: 72px; height: 72px; border-radius: 24px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--accent); display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; font-size: 2rem;">
+              <i class="fa-solid fa-notes-medical"></i>
             </div>
-            <p style="text-align:center; color: var(--muted); margin: 0;">The model confidence represents how sure the AI is about the predicted label.</p>
-          </div>
-
-          <div class="chart-card">
-            <p class="panel-title">Confidence Chart</p>
-            <canvas id="confidenceChart"></canvas>
-          </div>
-
-          <div class="bar-row">
-            <div>
-              <div class="bar-title"><span>Malignant probability</span><span id="mal-pct">—</span></div>
-              <div class="bar-track"><div class="bar-fill bar-mal" id="mal-bar" style="width: 0%"></div></div>
-            </div>
-            <div>
-              <div class="bar-title"><span>Benign probability</span><span id="ben-pct">—</span></div>
-              <div class="bar-track"><div class="bar-fill bar-ben" id="ben-bar" style="width: 0%"></div></div>
-            </div>
-          </div>
-
-          <div class="info-grid">
-            <div class="info-item"><div class="status-label">Model</div><div class="status-value">MobileNetV2</div></div>
-            <div class="info-item"><div class="status-label">Auto type</div><div class="status-value" id="auto-type-val">N/A</div></div>
-            <div class="info-item"><div class="status-label">Ensemble vote</div><div class="status-value" id="ensemble-type-val">N/A</div></div>
-            <div class="info-item"><div class="status-label">Consensus</div><div class="status-value" id="consensus-val">N/A</div></div>
-            <div class="info-item"><div class="status-label">Quality check</div><div class="status-value" id="quality-status-val">Pending</div></div>
-            <div class="info-item"><div class="status-label">Stage</div><div class="status-value" id="stage-val">N/A</div></div>
-            <div class="info-item"><div class="status-label">Severity Score</div><div class="status-value" id="severity-val">N/A</div></div>
-            <div class="info-item"><div class="status-label">Risk Level</div><div class="status-value" id="risk-val">N/A</div></div>
-            <div class="info-item"><div class="status-label">Explainability</div><div class="status-value">Grad-CAM</div></div>
-          </div>
-
-          <div class="recommendation-card">
-            <p class="panel-title">Doctor Recommendation</p>
-            <p id="recommendation-text">The model is ready to support clinical review. Share this result with a physician for next steps.</p>
-          </div>
-
-          <div class="report-actions">
-            <button class="btn-analyse secondary" id="download-report-btn" type="button" disabled>Download PDF Report</button>
-            <button class="btn-analyse secondary" id="speak-summary-btn" type="button" disabled>Speak Summary</button>
-            <button class="btn-analyse secondary" id="clear-history-btn" type="button">Clear History</button>
-          </div>
-
-          <div class="explanation-card" style="margin-top: 24px; padding: 20px; border-radius: 24px; background: rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);">
-            <p class="panel-title">AI Explanation Panel</p>
-            <p id="explanation-text" style="margin-top: 12px; color: var(--muted);">The explainable AI panel shows how the prediction was derived, the consensus strength, and any quality warnings.</p>
-          </div>
-
-          <div class="history-card">
-            <p class="panel-title">Prediction History</p>
-            <div id="history-list" class="history-list">
-              <p class="history-empty">No history yet. Your recent predictions will appear here.</p>
-            </div>
-          </div>
-
-          <div class="no-result" id="no-result-card">
-            <p><strong>How it works:</strong></p>
-            <p>Upload a dataset image, analyse it, then review the confidence chart and risk summary. Grad-CAM highlights relevant regions for explainability.</p>
-          </div>
-
-          <div class="panel" id="gradcam-card" style="padding: 22px; background: rgba(255,255,255,0.03);">
-            <p class="panel-title">Grad-CAM Heatmap</p>
-            <img id="gradcam-img" src="" alt="Grad-CAM heatmap" style="width: 100%; border-radius: 22px; border: 1px solid rgba(255,255,255,0.08);" />
-            <p class="gradcam-caption">Red highlights indicate the regions the model used to make its prediction.</p>
-          </div>
-
-          <div class="panel" id="qr-panel" style="margin-top:24px; padding:22px; background: rgba(255,255,255,0.03);">
-            <p class="panel-title">QR Verification</p>
-            <div id="qr-code" style="display:grid; place-items:center; padding:14px; margin-bottom:12px;"></div>
-            <p class="subtext" id="qr-token">Token: —</p>
-            <div style="display:grid; gap:12px; margin-top:14px;">
-              <input id="qr-verify-value" type="text" placeholder="Enter verification token" style="width:100%; padding:14px; border-radius:18px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.04); color:var(--text);" />
-              <button class="btn-analyse secondary" id="qr-verify-btn" type="button">Verify QR Token</button>
-              <p id="qr-status" style="margin:0; color:var(--muted);"></p>
-            </div>
+            <h3 style="font-size: 1.2rem; margin-bottom: 8px;">No Scan Analyzed Yet</h3>
+            <p style="color: var(--muted); font-size: 0.9rem; max-width: 420px; margin: 0 auto 20px;">
+              Our AI system uses deep EfficientNet architecture trained on multi-organ radiological scans to identify abnormal features and highlight suspicious regions.
+            </p>
           </div>
         </div>
+
+        <!-- Actual Results Panel (Hidden until prediction runs) -->
+        <div class="panel-card" id="results" style="display: none;">
+          <div class="panel-header">
+            <span class="panel-tag">AI Evaluation Report</span>
+            <h2 class="panel-heading">Diagnostic Analysis</h2>
+            <p class="panel-subtext">Real-time prediction with neural confidence rating & stage scoring.</p>
+          </div>
+
+          <div class="panel-body">
+            
+            <!-- Hero Result Banner -->
+            <div class="result-hero-card">
+              <div class="hero-top-row">
+                <div class="hero-title-group">
+                  <span class="stage-tag" id="stage-val">Stage N/A</span>
+                  <h2 id="result-label">Diagnostic Label</h2>
+                </div>
+                <div class="badge badge-success" id="risk-badge">Risk: Low</div>
+              </div>
+
+              <!-- Severity Progress Bar -->
+              <div class="severity-wrapper">
+                <div class="severity-label-row">
+                  <span>Calculated Severity Score</span>
+                  <span id="severity-val">0%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="severity-bar" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Grad-CAM Thermal Viewer -->
+            <div class="gradcam-card" id="gradcam-card">
+              <div class="gradcam-header">
+                <h3><i class="fa-solid fa-eye text-accent"></i> Grad-CAM Feature Map</h3>
+                <div class="gradcam-toggle-group">
+                  <button class="gradcam-tab-btn active" id="tab-gradcam" type="button">Heatmap</button>
+                  <button class="gradcam-tab-btn" id="tab-original" type="button">Original</button>
+                </div>
+              </div>
+              <div class="gradcam-view-box">
+                <img id="gradcam-img" src="" alt="Grad-CAM visual feature map" />
+              </div>
+              <p style="font-size: 0.8rem; color: var(--muted); margin-top: 10px;">
+                <i class="fa-solid fa-circle-info text-accent"></i> Highlights regions in warmer colors (red/yellow) that drove the AI classification model's decision.
+              </p>
+            </div>
+
+            <!-- Probability Breakdown Bars & Chart -->
+            <div style="background: var(--surface-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px; margin-bottom: 22px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                <h3 style="font-size: 1.05rem; font-weight: 600;"><i class="fa-solid fa-chart-pie text-accent"></i> Classification Confidence</h3>
+                <span id="gauge-pct" style="font-size: 1.2rem; font-weight: 800; color: var(--accent);">0%</span>
+              </div>
+              
+              <div style="display: grid; grid-template-columns: 140px 1fr; gap: 20px; align-items: center;">
+                <div style="width: 140px; height: 140px; margin: 0 auto;">
+                  <canvas id="confidenceChart"></canvas>
+                </div>
+
+                <div>
+                  <div style="margin-bottom: 12px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px;">
+                      <span style="color: var(--muted);">Malignant Probability</span>
+                      <span id="mal-pct" style="font-weight: 700; color: var(--danger);">0%</span>
+                    </div>
+                    <div class="progress-track">
+                      <div class="progress-fill fill-danger" id="mal-bar" style="width: 0%;"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px;">
+                      <span style="color: var(--muted);">Benign / Normal Probability</span>
+                      <span id="ben-pct" style="font-weight: 700; color: var(--success);">0%</span>
+                    </div>
+                    <div class="progress-track">
+                      <div class="progress-fill" id="ben-bar" style="width: 0%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Detailed Grid Information -->
+            <div class="info-grid">
+              <div class="info-item">
+                <div class="info-item-label">Auto Type Detected</div>
+                <div class="info-item-value" id="auto-type-val">N/A</div>
+              </div>
+              <div class="info-item">
+                <div class="info-item-label">Ensemble Vote</div>
+                <div class="info-item-value" id="ensemble-type-val">N/A</div>
+              </div>
+              <div class="info-item">
+                <div class="info-item-label">Last Visit Date</div>
+                <div class="info-item-value" id="last-visit-val">N/A</div>
+              </div>
+              <div class="info-item">
+                <div class="info-item-label">Next Visit (Approx)</div>
+                <div class="info-item-value text-accent" id="next-visit-val" style="font-weight: 700;">N/A</div>
+              </div>
+              <div class="info-item">
+                <div class="info-item-label">Google Drive Auto-Save</div>
+                <div class="info-item-value" id="gdrive-status-val" style="font-size: 0.82rem; font-weight: 600;">Pending</div>
+              </div>
+              <div class="info-item">
+                <div class="info-item-label">Gmail Alert Dispatch</div>
+                <div class="info-item-value" id="email-status-val" style="font-size: 0.82rem; font-weight: 600;">Pending</div>
+              </div>
+            </div>
+
+            <!-- Clinical Explanation & Recommendation -->
+            <div class="clinical-box">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <h4 style="margin: 0;"><i class="fa-solid fa-clipboard-check"></i> Clinical Summary & Explanation</h4>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <label style="font-size: 0.78rem; color: var(--muted); margin: 0;"><i class="fa-solid fa-language text-accent"></i> Translate Summary:</label>
+                  <select id="explanationLanguage" class="form-select" style="padding: 4px 10px; font-size: 0.8rem; width: auto; background: var(--surface-card);" title="Select Explanation Language">
+                    <option value="en">English (Default)</option>
+                    <option value="es">Español (Spanish)</option>
+                    <option value="fr">Français (French)</option>
+                    <option value="de">Deutsch (German)</option>
+                    <option value="hi">हिन्दी (Hindi)</option>
+                    <option value="te">తెలుగు (Telugu)</option>
+                    <option value="ta">தமிழ் (Tamil)</option>
+                    <option value="ar">العربية (Arabic)</option>
+                    <option value="ml">മലയാളം (Malayalam)</option>
+                    <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                  </select>
+                </div>
+              </div>
+              <p id="explanation-text">AI explanation notes will appear here summarizing decision reasoning.</p>
+              <div style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 0.88rem; color: var(--text);">
+                <strong>Recommendation:</strong> <span id="recommendation-text">Share this scan with a physician for secondary opinion.</span>
+              </div>
+            </div>
+
+            <!-- Action Buttons Row -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px;">
+              <button class="btn btn-secondary" id="download-report-btn" type="button" disabled>
+                <i class="fa-solid fa-file-pdf"></i> Download PDF Report
+              </button>
+              <button class="btn btn-secondary" id="speak-summary-btn" type="button" disabled>
+                <i class="fa-solid fa-volume-high"></i> Voice Assistant
+              </button>
+            </div>
+
+            <!-- QR Verification Section -->
+            <div style="background: var(--surface-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px;">
+              <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 12px;"><i class="fa-solid fa-qrcode text-accent"></i> Report Verification QR Code</h4>
+              <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+                <div id="qr-code" style="background: #ffffff; padding: 10px; border-radius: var(--radius-sm);"></div>
+                <div style="flex: 1; min-width: 200px;">
+                  <div style="font-size: 0.85rem; color: var(--muted); margin-bottom: 6px;">Secure Token Identifier:</div>
+                  <code id="qr-token" style="display: block; padding: 8px 12px; background: rgba(0,0,0,0.3); border-radius: 8px; font-size: 0.82rem; word-break: break-all; margin-bottom: 12px;">Token: —</code>
+                  <div style="display: flex; gap: 8px;">
+                    <input id="qr-verify-value" type="text" class="form-input" placeholder="Paste verification token" style="padding: 8px 12px; font-size: 0.85rem;" />
+                    <button class="btn btn-secondary" id="qr-verify-btn" type="button" style="padding: 8px 14px; font-size: 0.85rem;">Verify</button>
+                  </div>
+                  <p id="qr-status" style="font-size: 0.82rem; margin-top: 6px; color: var(--muted);"></p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
       </div>
     </div>
 
-    <div class="footer">Designed for clear medical review, with premium glassmorphism styling and responsive layout.</div>
+    <!-- Hidden Gauge SVGs for JS reference -->
+    <div style="display: none;">
+      <svg><circle id="gauge-arc"></circle></svg>
+      <span id="risk-val"></span>
+    </div>
+
   </div>
 
+  <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -744,6 +347,7 @@
     const analyseBtn = document.getElementById('analyse-btn');
     const spinner = document.getElementById('spinner');
     const btnText = document.getElementById('btn-text');
+    const btnIcon = document.getElementById('btn-icon');
     const resultLabel = document.getElementById('result-label');
     const fileNameText = document.getElementById('file-name');
     const statusChip = document.getElementById('status-chip');
@@ -751,6 +355,11 @@
     const patientAge = document.getElementById('patientAge');
     const patientGender = document.getElementById('patientGender');
     const patientId = document.getElementById('patientId');
+    const patientEmail = document.getElementById('patientEmail');
+    const lastVisitDate = document.getElementById('lastVisitDate');
+    const nextVisitDate = document.getElementById('nextVisitDate');
+    const explanationLanguage = document.getElementById('explanationLanguage');
+
     const themeToggle = document.getElementById('themeToggle');
     const downloadReportBtn = document.getElementById('download-report-btn');
     const historyList = document.getElementById('history-list');
@@ -760,18 +369,22 @@
     const riskVal = document.getElementById('risk-val');
     const stageVal = document.getElementById('stage-val');
     const severityVal = document.getElementById('severity-val');
+    const severityBar = document.getElementById('severity-bar');
     const autoTypeVal = document.getElementById('auto-type-val');
     const ensembleTypeVal = document.getElementById('ensemble-type-val');
-    const consensusVal = document.getElementById('consensus-val');
-    const qualityStatusVal = document.getElementById('quality-status-val');
+    const lastVisitVal = document.getElementById('last-visit-val');
+    const nextVisitVal = document.getElementById('next-visit-val');
+    const gdriveStatusVal = document.getElementById('gdrive-status-val');
+    const emailStatusVal = document.getElementById('email-status-val');
     const malPct = document.getElementById('mal-pct');
     const benPct = document.getElementById('ben-pct');
     const malBar = document.getElementById('mal-bar');
     const benBar = document.getElementById('ben-bar');
     const gaugePct = document.getElementById('gauge-pct');
-    const gaugeArc = document.getElementById('gauge-arc');
     const gradcamCard = document.getElementById('gradcam-card');
     const gradcamImg = document.getElementById('gradcam-img');
+    const tabGradcam = document.getElementById('tab-gradcam');
+    const tabOriginal = document.getElementById('tab-original');
     const qrCodeContainer = document.getElementById('qr-code');
     const qrTokenText = document.getElementById('qr-token');
     const qrVerifyValue = document.getElementById('qr-verify-value');
@@ -783,10 +396,15 @@
     const explanationText = document.getElementById('explanation-text');
 
     let selectedFile = null;
+    let originalScanDataUrl = '';
+    let gradcamDataUrl = '';
     let confidenceChart = null;
     let predictionHistory = [];
     let lastReportData = null;
+    let currentTranslations = null;
 
+    // Drag & Drop handlers
+    dropZone.addEventListener('click', () => fileInput.click());
     dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
     dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
     dropZone.addEventListener('drop', e => {
@@ -800,9 +418,10 @@
       if (fileInput.files[0]) loadFile(fileInput.files[0]);
     });
 
+    // Theme toggle
     themeToggle.addEventListener('click', () => {
       const isLight = document.body.classList.toggle('light-mode');
-      themeToggle.textContent = isLight ? '☀️ Light Mode' : '🌙 Dark Mode';
+      themeToggle.innerHTML = isLight ? '<i class="fa-solid fa-sun"></i> <span>Light Mode</span>' : '<i class="fa-solid fa-moon"></i> <span>Dark Mode</span>';
       localStorage.setItem('appTheme', isLight ? 'light' : 'dark');
     });
 
@@ -813,55 +432,122 @@
     });
 
     downloadReportBtn.addEventListener('click', () => {
-      if (lastReportData) createPdfReport(lastReportData);
+      if (lastReportData && lastReportData.data && lastReportData.data.report_id) {
+        window.location.href = '/api/download_pdf/' + lastReportData.data.report_id;
+      } else if (lastReportData) {
+        createPdfReport(lastReportData);
+      }
     });
+
+    if (explanationLanguage) {
+      explanationLanguage.addEventListener('change', () => {
+        const lang = explanationLanguage.value;
+        if (currentTranslations && currentTranslations[lang]) {
+          explanationText.textContent = currentTranslations[lang].explanation;
+          recommendationText.textContent = currentTranslations[lang].recommendation;
+        }
+      });
+    }
 
     window.addEventListener('DOMContentLoaded', () => {
       const savedTheme = localStorage.getItem('appTheme');
       if (savedTheme === 'light') {
         document.body.classList.add('light-mode');
-        themeToggle.textContent = '☀️ Light Mode';
+        themeToggle.innerHTML = '<i class="fa-solid fa-sun"></i> <span>Light Mode</span>';
+      }
+      if (lastVisitDate && !lastVisitDate.value) {
+        lastVisitDate.value = new Date().toISOString().split('T')[0];
       }
       loadHistory();
     });
 
+    // Load file preview
     function loadFile(f) {
       selectedFile = f;
-      previewImg.src = URL.createObjectURL(f);
-      previewWrap.style.display = 'block';
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        originalScanDataUrl = e.target.result;
+        previewImg.src = originalScanDataUrl;
+        previewWrap.style.display = 'block';
+        dropZone.style.display = 'none';
+      };
+      reader.readAsDataURL(f);
+
       analyseBtn.disabled = false;
       resultsPanel.style.display = 'none';
       noResultCard.style.display = 'block';
       gradcamCard.style.display = 'none';
       fileNameText.textContent = f.name;
-      statusChip.textContent = 'Image loaded, ready to analyse';
+      statusChip.textContent = 'Image Loaded';
       downloadReportBtn.disabled = true;
     }
 
-    removeBtn.addEventListener('click', () => {
+    removeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       fileNameText.textContent = 'No image selected yet';
-      statusChip.textContent = 'Ready for automatic analysis';
+      statusChip.textContent = 'Ready for Auto-Scan';
       selectedFile = null;
       fileInput.value = '';
       previewImg.src = '';
       previewWrap.style.display = 'none';
+      dropZone.style.display = 'flex';
       analyseBtn.disabled = true;
       downloadReportBtn.disabled = true;
     });
 
+    // Tab buttons for Grad-CAM viewer
+    if (tabGradcam && tabOriginal) {
+      tabGradcam.addEventListener('click', () => {
+        tabGradcam.classList.add('active');
+        tabOriginal.classList.remove('active');
+        if (gradcamDataUrl) gradcamImg.src = gradcamDataUrl;
+      });
+      tabOriginal.addEventListener('click', () => {
+        tabOriginal.classList.add('active');
+        tabGradcam.classList.remove('active');
+        if (originalScanDataUrl) gradcamImg.src = originalScanDataUrl;
+      });
+    }
+
+    // Prediction Analysis
     analyseBtn.addEventListener('click', async () => {
       if (!selectedFile) return;
-      spinner.style.display = 'block';
-      btnText.textContent = 'Analysing…';
+
+      const nameVal = patientName.value.trim();
+      const ageVal = patientAge.value.trim();
+      const genderVal = patientGender.value.trim();
+      const idVal = patientId.value ? patientId.value.trim() : '';
+      const emailVal = patientEmail.value ? patientEmail.value.trim() : '';
+      const lastVisitValInput = lastVisitDate.value ? lastVisitDate.value.trim() : '';
+      const nextVisitValInput = nextVisitDate.value ? nextVisitDate.value.trim() : '';
+
+      if (!nameVal || !ageVal || !genderVal || !idVal || !emailVal) {
+        alert('Please fill out all compulsory patient details: Name, Age, Gender, Patient ID, and Email.');
+        if (!nameVal) patientName.focus();
+        else if (!ageVal) patientAge.focus();
+        else if (!genderVal) patientGender.focus();
+        else if (!idVal) patientId.focus();
+        else if (!emailVal) patientEmail.focus();
+        return;
+      }
+
+      spinner.style.display = 'flex';
+      noResultCard.style.display = 'none';
+      resultsPanel.style.display = 'none';
+      btnText.textContent = 'Analyzing...';
+      btnIcon.className = 'fa-solid fa-spinner fa-spin';
       analyseBtn.disabled = true;
 
       const formData = new FormData();
       formData.append('image', selectedFile);
       formData.append('cancer_type', 'auto');
-      formData.append('patient_name', patientName.value || 'Anonymous');
-      formData.append('patient_age', patientAge.value || 'Unknown');
-      formData.append('patient_gender', patientGender.value || 'Unknown');
+      formData.append('patient_name', nameVal);
+      formData.append('patient_age', ageVal);
+      formData.append('patient_gender', genderVal);
       formData.append('patient_id', patientId.value || 'N/A');
+      formData.append('patient_email', emailVal);
+      formData.append('last_visit_date', lastVisitValInput);
+      formData.append('next_visit_date', nextVisitValInput);
 
       try {
         const res = await fetch('/predict', { method: 'POST', body: formData });
@@ -878,10 +564,11 @@
         showResults(data);
       } catch (err) {
         console.error('Fetch error:', err);
-        alert('Request failed: ' + err.message + '\nCheck the browser console and Flask terminal for details.');
+        alert('Request failed: ' + err.message);
       } finally {
         spinner.style.display = 'none';
-        btnText.textContent = '🔍 Analyse Image';
+        btnText.textContent = 'Run Diagnostic Analysis';
+        btnIcon.className = 'fa-solid fa-microscope';
         analyseBtn.disabled = false;
       }
     });
@@ -890,17 +577,35 @@
       resultsPanel.style.display = 'block';
       noResultCard.style.display = 'none';
       gradcamCard.style.display = data.gradcam ? 'block' : 'none';
-      statusChip.textContent = 'Analysis complete';
-      recommendationText.textContent = getRecommendation(data.risk, data.confidence_pct);
+      statusChip.textContent = 'Analysis Complete';
       downloadReportBtn.disabled = false;
+
+      currentTranslations = data.translations || null;
+      if (explanationLanguage) explanationLanguage.value = 'en';
+
+      if (currentTranslations && currentTranslations['en']) {
+        explanationText.textContent = currentTranslations['en'].explanation;
+        recommendationText.textContent = currentTranslations['en'].recommendation;
+      } else {
+        explanationText.textContent = data.explanation || 'No summary generated.';
+        recommendationText.textContent = getRecommendation(data.risk, data.confidence_pct);
+      }
 
       resultLabel.textContent = data.label || 'Prediction';
       const risk = data.risk || 'Low';
       riskBadge.textContent = 'Risk: ' + risk;
-      riskBadge.className = 'risk-badge risk-' + risk;
-      riskVal.textContent = risk;
-      stageVal.textContent = data.stage || 'N/A';
-      severityVal.textContent = data.severity_score != null ? data.severity_score + '%' : 'N/A';
+      riskBadge.className = risk === 'High' ? 'badge badge-danger' : (risk === 'Moderate' ? 'badge badge-warning' : 'badge badge-success');
+      if (riskVal) riskVal.textContent = risk;
+      stageVal.textContent = data.stage || 'Stage N/A';
+      
+      const sev = data.severity_score != null ? data.severity_score : 0;
+      severityVal.textContent = sev + '%';
+      severityBar.style.width = sev + '%';
+      if (sev > 60) {
+        severityBar.classList.add('fill-danger');
+      } else {
+        severityBar.classList.remove('fill-danger');
+      }
 
       const finalMal = Math.round(data.malignant_pct ?? 0);
       const finalBen = Math.round(data.benign_pct ?? 0);
@@ -911,8 +616,6 @@
 
       const pct = Math.round(Math.max(finalMal, finalBen));
       gaugePct.textContent = pct + '%';
-      gaugeArc.style.strokeDashoffset = 239 - (pct / 100) * 239;
-      gaugeArc.style.stroke = data.confidence >= 0.5 ? 'var(--accent)' : 'var(--danger)';
 
       if (confidenceChart) confidenceChart.destroy();
       const ctx = document.getElementById('confidenceChart').getContext('2d');
@@ -921,41 +624,34 @@
         data: {
           labels: ['Confidence', 'Remaining'],
           datasets: [{
-            data: [data.confidence_pct ?? 0, 100 - (data.confidence_pct ?? 0)],
-            backgroundColor: ['#35d0b8', 'rgba(255,255,255,0.14)'],
+            data: [data.confidence_pct ?? 0, Math.max(0, 100 - (data.confidence_pct ?? 0))],
+            backgroundColor: ['#35d0b8', 'rgba(255,255,255,0.08)'],
             borderWidth: 0,
-            hoverOffset: 6
+            hoverOffset: 4
           }]
         },
         options: {
-          aspectRatio: 1,
-          maintainAspectRatio: true,
-          cutout: '70%',
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              callbacks: {
-                label: context => `${context.label}: ${context.parsed}%`
-              }
-            }
-          }
+          maintainAspectRatio: false,
+          cutout: '72%',
+          plugins: { legend: { display: false } }
         }
       });
 
       if (data.gradcam) {
-        gradcamImg.src = 'data:image/png;base64,' + data.gradcam;
+        gradcamDataUrl = 'data:image/png;base64,' + data.gradcam;
+        gradcamImg.src = gradcamDataUrl;
+        if (tabGradcam && tabOriginal) {
+          tabGradcam.classList.add('active');
+          tabOriginal.classList.remove('active');
+        }
       }
 
-      autoTypeVal.textContent = data.auto_type || 'N/A';
-      ensembleTypeVal.textContent = data.ensemble_type || 'N/A';
-      consensusVal.textContent = data.consensus ? 'Yes' : 'Review';
-      qualityStatusVal.textContent = data.quality_ok ? 'Passed' : 'Warning';
-      if (!data.quality_ok && data.quality_message) {
-        qualityStatusVal.setAttribute('title', data.quality_message);
-      } else {
-        qualityStatusVal.removeAttribute('title');
-      }
-      explanationText.textContent = data.explanation || explanationText.textContent;
+      autoTypeVal.textContent = data.auto_type ? data.auto_type.toUpperCase() : 'N/A';
+      ensembleTypeVal.textContent = data.ensemble_type ? data.ensemble_type.toUpperCase() : 'N/A';
+      if (lastVisitVal) lastVisitVal.textContent = data.last_visit_date || 'N/A';
+      if (nextVisitVal) nextVisitVal.textContent = data.next_visit_date || 'N/A';
+      if (gdriveStatusVal) gdriveStatusVal.textContent = data.gdrive_status || 'Saved Locally';
+      if (emailStatusVal) emailStatusVal.textContent = data.email_status ? (data.email_status.includes('dispatched') ? 'Dispatched' : 'Prepared') : 'Ready';
 
       renderQrToken(data.qr_token);
 
@@ -977,7 +673,7 @@
     qrVerifyBtn.addEventListener('click', async () => {
       const token = qrVerifyValue.value.trim();
       if (!token) {
-        qrStatus.textContent = 'Enter a token to verify the report.';
+        qrStatus.textContent = 'Enter a token to verify.';
         return;
       }
       try {
@@ -988,15 +684,15 @@
         });
         const result = await res.json();
         if (result.valid) {
-          qrStatus.style.color = '#b8ffd9';
-          qrStatus.textContent = 'Valid report token. Loaded report for ' + result.report.patient_name + '.';
+          qrStatus.style.color = 'var(--accent)';
+          qrStatus.textContent = '✓ Verified report for ' + result.report.patient_name + '.';
         } else {
-          qrStatus.style.color = '#ffb3b3';
-          qrStatus.textContent = 'Token invalid or not found.';
+          qrStatus.style.color = 'var(--danger)';
+          qrStatus.textContent = '✕ Token invalid or expired.';
         }
       } catch (err) {
-        qrStatus.style.color = '#ffb3b3';
-        qrStatus.textContent = 'Verification request failed. Is the server running?';
+        qrStatus.style.color = 'var(--danger)';
+        qrStatus.textContent = 'Verification request failed.';
       }
     });
 
@@ -1009,20 +705,20 @@
       qrTokenText.textContent = 'Token: ' + token;
       new QRCode(qrCodeContainer, {
         text: token,
-        width: 120,
-        height: 120,
-        colorDark: '#1e293b',
-        colorLight: 'transparent',
+        width: 100,
+        height: 100,
+        colorDark: '#0f172a',
+        colorLight: '#ffffff',
         correctLevel: QRCode.CorrectLevel.H
       });
     }
 
     function getRecommendation(risk, confidencePct) {
       if (risk === 'High' || confidencePct >= 85) {
-        return 'High alert: immediate clinical review is recommended. Consult a doctor as soon as possible.';
+        return 'High alert: immediate clinical review is recommended. Consult a physician as soon as possible.';
       }
       if (risk === 'Moderate' || confidencePct >= 60) {
-        return 'Moderate risk: follow-up tests should be scheduled and consult a medical specialist.';
+        return 'Moderate risk: follow-up tests should be scheduled with a medical specialist.';
       }
       return 'Low risk: continue monitoring and share the report with your clinician for confirmation.';
     }
@@ -1030,52 +726,43 @@
     function speakSummary() {
       if (!lastReportData || !window.speechSynthesis) return;
       const { data, patient } = lastReportData;
-      const text = `Report for ${patient.patientName}. Prediction: ${data.label}. Risk level: ${data.risk}. Confidence: ${data.confidence_pct} percent. Stage: ${data.stage}. Severity score: ${data.severity_score} percent. ${data.quality_ok ? 'Image quality passed.' : data.quality_message}.`;
+      const text = `Report for ${patient.patientName}. Prediction: ${data.label}. Risk level: ${data.risk}. Confidence: ${data.confidence_pct} percent. Stage: ${data.stage}.`;
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'en-US';
       window.speechSynthesis.speak(utterance);
     }
 
-    speakSummaryBtn.addEventListener('click', () => {
-      speakSummary();
-    });
+    speakSummaryBtn.addEventListener('click', speakSummary);
 
     function saveHistory(entry) {
       predictionHistory.unshift(entry);
-      predictionHistory = predictionHistory.slice(0, 6);
+      predictionHistory = predictionHistory.slice(0, 5);
       localStorage.setItem('predictionHistory', JSON.stringify(predictionHistory));
       renderHistory();
     }
 
     function loadHistory() {
       const stored = localStorage.getItem('predictionHistory');
-      if (stored) {
-        predictionHistory = JSON.parse(stored);
-      }
+      if (stored) predictionHistory = JSON.parse(stored);
       renderHistory();
     }
 
     function renderHistory() {
       historyList.innerHTML = '';
       if (!predictionHistory.length) {
-        historyList.innerHTML = '<p class="history-empty">No history yet. Your recent predictions will appear here.</p>';
+        historyList.innerHTML = '<p style="color: var(--muted); font-size: 0.85rem;">No recent history logged in this session.</p>';
         return;
       }
       predictionHistory.forEach(entry => {
         const item = document.createElement('div');
-        item.className = 'history-entry';
-        const details = document.createElement('div');
-        details.className = 'history-details';
-        details.innerHTML = `
-          <strong>${entry.label}</strong>
-          <span>${entry.patientName}, ${entry.patientAge} yrs, ${entry.patientGender}</span>
-          <span>Risk: ${entry.risk} • Confidence: ${entry.confidence_pct}%</span>
+        item.style.cssText = 'padding: 10px 14px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem;';
+        item.innerHTML = `
+          <div>
+            <strong style="color: var(--text); display: block;">${entry.label}</strong>
+            <span style="color: var(--muted); font-size: 0.78rem;">${entry.patientName} • Risk: ${entry.risk}</span>
+          </div>
+          <span style="font-weight: 700; color: var(--accent);">${entry.confidence_pct}%</span>
         `;
-        const time = document.createElement('div');
-        time.className = 'timestamp';
-        time.textContent = new Date(entry.timestamp).toLocaleString();
-        item.appendChild(details);
-        item.appendChild(time);
         historyList.appendChild(item);
       });
     }
@@ -1084,34 +771,29 @@
       const { data, patient } = report;
       const doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'letter' });
       doc.setFontSize(18);
-      doc.text('MediScan AI Prediction Report', 40, 50);
+      doc.text('MediScan AI — Cancer Diagnostic Report', 40, 50);
+      doc.setFontSize(10);
+      doc.text(`Generated: ${new Date().toLocaleString()}`, 40, 70);
+      doc.line(40, 80, 550, 80);
+      
       doc.setFontSize(11);
-      doc.text(`Patient: ${patient.patientName}`, 40, 90);
-      doc.text(`Age: ${patient.patientAge}`, 40, 110);
-      doc.text(`Gender: ${patient.patientGender}`, 40, 130);
-      doc.text(`Patient ID: ${patient.patientId}`, 40, 150);
-      doc.text(`Prediction: ${data.label}`, 40, 190);
-      doc.text(`Auto type: ${data.auto_type || 'N/A'}`, 40, 210);
-      doc.text(`Ensemble vote: ${data.ensemble_type || 'N/A'}`, 40, 230);
-      doc.text(`Consensus: ${data.consensus ? 'Yes' : 'Review needed'}`, 40, 250);
-      doc.text(`Stage: ${data.stage || 'N/A'}`, 40, 270);
-      doc.text(`Severity Score: ${data.severity_score || 0}%`, 40, 290);
-      doc.text(`Risk Level: ${data.risk}`, 40, 310);
-      doc.text(`Confidence: ${data.confidence_pct}%`, 40, 330);
-      doc.text(`Image quality: ${data.quality_ok ? 'Passed' : 'Warning'}`, 40, 350);
-      if (data.quality_message) {
-        doc.text(`Quality note: ${data.quality_message}`, 40, 370, { maxWidth: 500 });
-      }
-      doc.text(`Verification token: ${data.qr_token}`, 40, 410);
-      doc.text('Recommendation:', 40, 440);
-      doc.text(getRecommendation(data.risk, data.confidence_pct), 40, 460, { maxWidth: 500 });
-      if (data.explanation) {
-        doc.text('AI Explanation:', 40, 500);
-        doc.text(data.explanation, 40, 520, { maxWidth: 500 });
-      }
-      doc.save(`mediscan-report-${Date.now()}.pdf`);
+      doc.text(`Patient Name: ${patient.patientName}`, 40, 110);
+      doc.text(`Age: ${patient.patientAge}`, 40, 130);
+      doc.text(`Gender: ${patient.patientGender}`, 40, 150);
+      doc.text(`Patient ID: ${patient.patientId}`, 40, 170);
+      
+      doc.text(`Classification: ${data.label}`, 40, 210);
+      doc.text(`Stage: ${data.stage || 'N/A'}`, 40, 230);
+      doc.text(`Severity Score: ${data.severity_score || 0}%`, 40, 250);
+      doc.text(`Risk Assessment: ${data.risk}`, 40, 270);
+      doc.text(`Confidence Rating: ${data.confidence_pct}%`, 40, 290);
+      doc.text(`Verification Code: ${data.qr_token}`, 40, 310);
+      
+      doc.text('Clinical Summary:', 40, 350);
+      doc.text(data.explanation || 'N/A', 40, 370, { maxWidth: 500 });
+      
+      doc.save(`MediScan-Report-${patient.patientName.replace(/\s+/g, '_')}.pdf`);
     }
   </script>
 </body>
 </html>
-

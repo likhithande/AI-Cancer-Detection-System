@@ -4,18 +4,30 @@ import uuid
 import time
 import base64
 from io import BytesIO
-from datetime import datetime
+from datetime import datetime, timedelta
+
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
 
 import numpy as np
 import cv2
 import tensorflow as tf
 
-from flask import Flask, render_template, request, jsonify
+from functools import wraps
+from flask import Flask, render_template, request, jsonify, session, redirect, url_for, send_from_directory
 from werkzeug.utils import secure_filename
 from PIL import Image
 
 from tensorflow.keras.models import load_model
 from tensorflow.keras.applications.efficientnet import preprocess_input
+
+from utils.pdf_generator import generate_pdf_report
+from utils.google_drive_service import upload_to_google_drive
+from utils.email_service import send_email_notification
+from utils.translator import get_all_explanation_translations
 
 # =====================================================
 
@@ -24,6 +36,10 @@ from tensorflow.keras.applications.efficientnet import preprocess_input
 # =====================================================
 
 app = Flask(__name__)
+app.secret_key = os.environ.get("SECRET_KEY", "mediscan_secret_key_2026")
+
+DOCTOR_USERNAME = os.environ.get("DOCTOR_USERNAME", "doctor@mediscan.ai")
+DOCTOR_PASSWORD = os.environ.get("DOCTOR_PASSWORD", "password123")
 
 UPLOAD_FOLDER = "static/uploads"
 DATA_FOLDER = "data"
@@ -236,6 +252,34 @@ def generate_report_explanation(cancer_type, label, confidence_pct, quality_ok, 
     return " ".join(summary)
 
 
+def calculate_visit_dates(last_visit_input, next_visit_input, risk_level):
+    today = datetime.now().date()
+    
+    if not last_visit_input:
+        last_visit_date = today.strftime("%Y-%m-%d")
+    else:
+        last_visit_date = last_visit_input.strip()
+
+    if next_visit_input and next_visit_input.strip():
+        next_visit_date = next_visit_input.strip()
+    else:
+        if risk_level == "High":
+            delta_days = 10
+        elif risk_level == "Moderate":
+            delta_days = 30
+        else:
+            delta_days = 180
+        
+        try:
+            base_date = datetime.strptime(last_visit_date, "%Y-%m-%d").date()
+        except Exception:
+            base_date = today
+
+        next_visit_date = (base_date + timedelta(days=delta_days)).strftime("%Y-%m-%d")
+
+    return last_visit_date, next_visit_date
+
+
 def save_prediction(report):
     reports = load_reports()
     reports.insert(0, report)
@@ -274,6 +318,20 @@ def predict():
             return jsonify({
                 "error": "No file selected"
             })
+
+        patient_name = request.form.get('patient_name', '').strip()
+        patient_age = request.form.get('patient_age', '').strip()
+        patient_gender = request.form.get('patient_gender', '').strip()
+        patient_id = request.form.get('patient_id', '').strip()
+        patient_email = request.form.get('patient_email', '').strip()
+        last_visit_input = request.form.get('last_visit_date', '').strip()
+        next_visit_input = request.form.get('next_visit_date', '').strip()
+        report_language = request.form.get('report_language', 'en').strip()
+
+        if not patient_name or not patient_age or not patient_gender or not patient_id or not patient_email:
+            return jsonify({
+                "error": "Patient Name, Age, Gender, Patient ID, and Email are compulsory fields."
+            }), 400
 
         filename = secure_filename(
             file.filename
@@ -429,15 +487,24 @@ def predict():
             ensemble_result
         )
 
+        last_visit_date, next_visit_date = calculate_visit_dates(last_visit_input, next_visit_input, risk)
+
+        summary_translations = get_all_explanation_translations(
+            label, confidence_pct, cancer_type, risk, stage, image_quality_ok, quality_message
+        )
+
         report_id = uuid.uuid4().hex
         qr_token = uuid.uuid4().hex
         saved_report = {
             "report_id": report_id,
             "qr_token": qr_token,
             "timestamp": int(time.time() * 1000),
-            "patient_name": request.form.get('patient_name', 'Anonymous'),
-            "patient_age": request.form.get('patient_age', 'Unknown'),
-            "patient_gender": request.form.get('patient_gender', 'Unknown'),
+            "patient_name": patient_name,
+            "patient_age": patient_age,
+            "patient_gender": patient_gender,
+            "patient_email": patient_email,
+            "last_visit_date": last_visit_date,
+            "next_visit_date": next_visit_date,
             "patient_id": request.form.get('patient_id', 'N/A'),
             "image_path": filepath.replace('\\', '/'),
             "cancer_type": cancer_type,
@@ -455,8 +522,28 @@ def predict():
             "stage": stage,
             "severity_score": severity_score,
             "explanation": explanation,
+            "translations": summary_translations,
             "comments": []
         }
+
+        # 1. Generate PDF Diagnostic Report
+        try:
+            pdf_path = generate_pdf_report(saved_report)
+            saved_report["pdf_path"] = pdf_path.replace('\\', '/')
+        except Exception as pdf_err:
+            print(f"PDF Gen Exception: {pdf_err}")
+            pdf_path = None
+            saved_report["pdf_path"] = None
+
+        # 2. Upload to Google Drive API
+        gdrive_res = upload_to_google_drive(pdf_path) if pdf_path else {"drive_status": "No PDF Available", "drive_url": None}
+        saved_report["gdrive_status"] = gdrive_res.get("drive_status")
+        saved_report["drive_url"] = gdrive_res.get("drive_url")
+
+        # 3. Send Gmail Notification & PDF Attachment
+        email_res = send_email_notification(saved_report, pdf_path)
+        saved_report["email_status"] = email_res.get("message", "Email step executed.")
+
         save_prediction(saved_report)
 
         gradcam_image = None
@@ -478,8 +565,16 @@ def predict():
             "stage": stage,
             "severity_score": severity_score,
             "explanation": explanation,
+            "translations": summary_translations,
             "report_id": report_id,
             "qr_token": qr_token,
+            "patient_email": patient_email,
+            "last_visit_date": last_visit_date,
+            "next_visit_date": next_visit_date,
+            "pdf_path": saved_report.get("pdf_path"),
+            "gdrive_status": saved_report.get("gdrive_status"),
+            "drive_url": saved_report.get("drive_url"),
+            "email_status": saved_report.get("email_status"),
             "auto_type": ensemble_result["auto_type"],
             "auto_confidence": ensemble_result["auto_confidence"],
             "ensemble_type": ensemble_result["ensemble_type"],
@@ -497,27 +592,156 @@ def predict():
         })
 
 # =====================================================
-# DASHBOARD
-
+# AUTHENTICATION DECORATOR & DASHBOARD
 # =====================================================
 
+def login_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if not session.get("doctor_logged_in"):
+            if request.path.startswith("/api/"):
+                return jsonify({"error": "Authentication required. Please login as a doctor."}), 401
+            return redirect(url_for("login", next=request.path))
+        return f(*args, **kwargs)
+    return decorated_function
+
+
+# =====================================================
+# DOWNLOAD PDF, EMAIL & GDRIVE API ENDPOINTS
+# =====================================================
+
+@app.route("/api/download_pdf/<report_id>")
+def download_pdf(report_id):
+    reports = load_reports()
+    
+    for report in reports:
+        if report.get("report_id") == report_id:
+            pdf_path = report.get("pdf_path")
+            if not pdf_path or not os.path.exists(pdf_path):
+                pdf_path = generate_pdf_report(report)
+                report["pdf_path"] = pdf_path.replace('\\', '/')
+                save_reports(reports)
+            
+            directory = os.path.dirname(pdf_path)
+            filename = os.path.basename(pdf_path)
+            return send_from_directory(directory, filename, as_attachment=True)
+
+    return jsonify({"error": "Report PDF not found."}), 404
+
+
+@app.route("/api/send_email", methods=["POST"])
+@login_required
+def api_send_email():
+    data = request.get_json() or {}
+    report_id = data.get("report_id")
+    recipient_email = data.get("recipient_email")
+    if not report_id:
+        return jsonify({"error": "report_id is required."}), 400
+
+    reports = load_reports()
+    for report in reports:
+        if report.get("report_id") == report_id:
+            if recipient_email:
+                report["patient_email"] = recipient_email
+            
+            pdf_path = report.get("pdf_path")
+            if not pdf_path or not os.path.exists(pdf_path):
+                pdf_path = generate_pdf_report(report)
+                report["pdf_path"] = pdf_path.replace('\\', '/')
+
+            res = send_email_notification(report, pdf_path)
+            report["email_status"] = res.get("message", "Email dispatched.")
+            save_reports(reports)
+            return jsonify({"success": True, "result": res, "report": report})
+
+    return jsonify({"error": "Report not found."}), 404
+
+
+@app.route("/api/upload_gdrive", methods=["POST"])
+@login_required
+def api_upload_gdrive():
+    data = request.get_json() or {}
+    report_id = data.get("report_id")
+    if not report_id:
+        return jsonify({"error": "report_id is required."}), 400
+
+    reports = load_reports()
+    for report in reports:
+        if report.get("report_id") == report_id:
+            pdf_path = report.get("pdf_path")
+            if not pdf_path or not os.path.exists(pdf_path):
+                pdf_path = generate_pdf_report(report)
+                report["pdf_path"] = pdf_path.replace('\\', '/')
+
+            res = upload_to_google_drive(pdf_path)
+            report["gdrive_status"] = res.get("drive_status")
+            report["drive_url"] = res.get("drive_url")
+            save_reports(reports)
+            return jsonify({"success": True, "result": res, "report": report})
+
+    return jsonify({"error": "Report not found."}), 404
+
+# =====================================================
+# LOGIN & DASHBOARD ROUTES
+# =====================================================
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if session.get("doctor_logged_in"):
+        return redirect(url_for("dashboard"))
+
+    error = None
+    if request.method == "POST":
+        email = request.form.get("email", "").strip()
+        password = request.form.get("password", "").strip()
+
+        if (email.lower() == DOCTOR_USERNAME.lower() or email.lower() == "doctor") and password == DOCTOR_PASSWORD:
+            session["doctor_logged_in"] = True
+            session["doctor_email"] = email
+            next_page = request.args.get("next")
+            return redirect(next_page or url_for("dashboard"))
+        else:
+            error = "Invalid Doctor credentials. Use doctor@mediscan.ai / password123 for demo."
+
+    return render_template("login.html", error=error)
+
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("home"))
+
+
+@app.route("/api/auth_status")
+def api_auth_status():
+    return jsonify({
+        "logged_in": bool(session.get("doctor_logged_in")),
+        "doctor_email": session.get("doctor_email", "")
+    })
+
+
 @app.route("/dashboard")
+@login_required
 def dashboard():
-    return render_template("dashboard.html")
+    return render_template("dashboard.html", doctor_email=session.get("doctor_email", "doctor@mediscan.ai"))
 
 
 @app.route("/api/reports", methods=["GET"])
+@login_required
 def api_reports():
     return jsonify(load_reports())
 
 
 @app.route("/api/clear_reports", methods=["POST"])
+@login_required
 def api_clear_reports():
     save_reports([])
     return jsonify({"success": True, "message": "All reports cleared."})
 
 
 @app.route("/api/comment", methods=["POST"])
+@login_required
 def api_comment():
     data = request.get_json() or {}
     report_id = data.get("report_id")

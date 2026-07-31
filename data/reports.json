@@ -1,0 +1,508 @@
+[
+  {
+    "report_id": "dac3863bcde045e8a94764cf746f7bac",
+    "qr_token": "ddbf5fb885384e68a5a20bc18a6bb9da",
+    "timestamp": 1784879005841,
+    "patient_name": "Likhith",
+    "patient_age": "20",
+    "patient_gender": "Male",
+    "patient_email": "23501a1204@pvpsit.ac.in",
+    "last_visit_date": "2026-07-24",
+    "next_visit_date": "2027-01-20",
+    "patient_id": "1234",
+    "image_path": "static/uploads/Screenshot_2026-07-24_092530.png",
+    "cancer_type": "breast",
+    "auto_type": "breast",
+    "auto_confidence": 0.9942500591278076,
+    "ensemble_type": "breast",
+    "ensemble_confidence": 0.9942500591278076,
+    "consensus": true,
+    "confidence_map": {
+      "brain": 2.0635923192457994e-06,
+      "breast": 0.9942500591278076,
+      "lung": 2.6202301420030554e-15,
+      "skin": 0.005747910588979721
+    },
+    "quality_ok": true,
+    "quality_message": "",
+    "label": "Breast Cancer - Malignant",
+    "confidence_pct": 58.57,
+    "risk": "Low",
+    "stage": "Stage II",
+    "severity_score": 64,
+    "explanation": "Model predicts Breast Cancer - Malignant with 58.6% confidence. Image quality is acceptable for analysis. The system compared an automatic cancer type detector with individual model scores and selected breast via ensemble voting. The automatic and ensemble predictions are in agreement. Grad-CAM explains which scan regions influenced the model.",
+    "translations": {
+      "en": {
+        "explanation": "Model predicts Breast Cancer - Malignant with 58.6% confidence. Image quality is acceptable for analysis. Grad-CAM heatmaps highlight key diagnostic features for clinical review.",
+        "recommendation": "Share this scan with a qualified physician or oncologist for secondary diagnostic confirmation."
+      },
+      "es": {
+        "explanation": "El modelo predice Breast Cancer - Malignant con un 58.6% de confianza. La calidad de imagen es adecuada. El mapa de calor Grad-CAM destaca \u00e1reas clave para revisi\u00f3n cl\u00ednica.",
+        "recommendation": "Comparta este escaneo con un m\u00e9dico u onc\u00f3logo calificado para la confirmaci\u00f3n diagn\u00f3stica secundaria."
+      },
+      "fr": {
+        "explanation": "Le mod\u00e8le pr\u00e9dit Breast Cancer - Malignant avec une confiance de 58.6%. La qualit\u00e9 de l'image est acceptable. La carte thermique Grad-CAM met en \u00e9vidence les zones cl\u00e9s.",
+        "recommendation": "Partagez ce scanner avec un m\u00e9decin ou un oncologue qualifi\u00e9 pour une confirmation diagnostique secondaire."
+      },
+      "de": {
+        "explanation": "Das Modell sagt Breast Cancer - Malignant mit 58.6% Sicherheit voraus. Die Bildqualit\u00e4t ist akzeptabel. Grad-CAM-Heatmaps heben wichtige diagnostische Merkmale hervor.",
+        "recommendation": "Teilen Sie diesen Scan mit einem qualifizierten Arzt oder Onkologen zur sekund\u00e4ren Diagnosebest\u00e4tigung."
+      },
+      "hi": {
+        "explanation": "\u092e\u0949\u0921\u0932 58.6% \u0938\u091f\u0940\u0915\u0924\u093e \u0915\u0947 \u0938\u093e\u0925 Breast Cancer - Malignant \u0915\u093e \u0905\u0928\u0941\u092e\u093e\u0928 \u0932\u0917\u093e\u0924\u093e \u0939\u0948\u0964 \u091b\u0935\u093f \u0915\u0940 \u0917\u0941\u0923\u0935\u0924\u094d\u0924\u093e \u0935\u093f\u0936\u094d\u0932\u0947\u0937\u0923 \u0915\u0947 \u0932\u093f\u090f \u0938\u094d\u0935\u0940\u0915\u093e\u0930\u094d\u092f \u0939\u0948\u0964 \u0917\u094d\u0930\u0948\u0921-\u0938\u0940\u090f\u090f\u092e \u092a\u094d\u0930\u092d\u093e\u0935\u093f\u0924 \u0915\u094d\u0937\u0947\u0924\u094d\u0930\u094b\u0902 \u0915\u094b \u0938\u094d\u092a\u0937\u094d\u091f \u0915\u0930\u0924\u093e \u0939\u0948\u0964",
+        "recommendation": "\u0926\u094d\u0935\u093f\u0924\u0940\u092f\u0915 \u0928\u0948\u0926\u093e\u0928\u093f\u0915 \u092a\u0941\u0937\u094d\u091f\u093f \u0915\u0947 \u0932\u093f\u090f \u0907\u0938 \u0938\u094d\u0915\u0948\u0928 \u0915\u094b \u0915\u093f\u0938\u0940 \u092f\u094b\u0917\u094d\u092f \u0921\u0949\u0915\u094d\u091f\u0930 \u092f\u093e \u0911\u0928\u094d\u0915\u094b\u0932\u0949\u091c\u093f\u0938\u094d\u091f \u0915\u0947 \u0938\u093e\u0925 \u0938\u093e\u091d\u093e \u0915\u0930\u0947\u0902\u0964"
+      },
+      "te": {
+        "explanation": "\u0c2e\u0c4b\u0c21\u0c32\u0c4d 58.6% \u0c16\u0c1a\u0c4d\u0c1a\u0c3f\u0c24\u0c24\u0c4d\u0c35\u0c02\u0c24\u0c4b Breast Cancer - Malignant\u0c28\u0c3f \u0c05\u0c02\u0c1a\u0c28\u0c3e \u0c35\u0c47\u0c38\u0c4d\u0c24\u0c41\u0c02\u0c26\u0c3f. \u0c35\u0c3f\u0c36\u0c4d\u0c32\u0c47\u0c37\u0c23\u0c15\u0c41 \u0c07\u0c2e\u0c47\u0c1c\u0c4d \u0c28\u0c3e\u0c23\u0c4d\u0c2f\u0c24 \u0c2c\u0c3e\u0c17\u0c41\u0c02\u0c26\u0c3f. \u0c17\u0c4d\u0c30\u0c3e\u0c21\u0c4d-\u0c38\u0c3f\u0c0e\u0c0e\u0c2e\u0c4d \u0c35\u0c3f\u0c1c\u0c41\u0c35\u0c32\u0c48\u0c1c\u0c30\u0c4d \u0c2a\u0c4d\u0c30\u0c2d\u0c3e\u0c35\u0c3f\u0c24 \u0c2a\u0c4d\u0c30\u0c3e\u0c02\u0c24\u0c3e\u0c32\u0c28\u0c41 \u0c38\u0c4d\u0c2a\u0c37\u0c4d\u0c1f\u0c02\u0c17\u0c3e \u0c35\u0c3f\u0c35\u0c30\u0c3f\u0c38\u0c4d\u0c24\u0c41\u0c02\u0c26\u0c3f.",
+        "recommendation": "\u0c30\u0c46\u0c02\u0c21\u0c35 \u0c35\u0c48\u0c26\u0c4d\u0c2f \u0c05\u0c2d\u0c3f\u0c2a\u0c4d\u0c30\u0c3e\u0c2f\u0c02 \u0c2e\u0c30\u0c3f\u0c2f\u0c41 \u0c28\u0c3f\u0c30\u0c4d\u0c27\u0c3e\u0c30\u0c23 \u0c15\u0c4b\u0c38\u0c02 \u0c08 \u0c38\u0c4d\u0c15\u0c3e\u0c28\u0c4d\u200c\u0c28\u0c41 \u0c05\u0c30\u0c4d\u0c39\u0c24 \u0c15\u0c32\u0c3f\u0c17\u0c3f\u0c28 \u0c35\u0c48\u0c26\u0c4d\u0c2f\u0c41\u0c21\u0c3f\u0c15\u0c3f \u0c1a\u0c42\u0c2a\u0c3f\u0c02\u0c1a\u0c02\u0c21\u0c3f."
+      },
+      "ta": {
+        "explanation": "\u0bae\u0bbe\u0b9f\u0bb2\u0bcd 58.6% \u0ba4\u0bc1\u0bb2\u0bcd\u0bb2\u0bbf\u0baf\u0ba4\u0bcd\u0ba4\u0bc1\u0b9f\u0ba9\u0bcd Breast Cancer - Malignant \u0b95\u0ba3\u0bbf\u0ba4\u0bcd\u0ba4\u0bc1\u0bb3\u0bcd\u0bb3\u0ba4\u0bc1. \u0baa\u0b9f\u0ba4\u0bcd\u0ba4\u0bbf\u0ba9\u0bcd \u0ba4\u0bb0\u0bae\u0bcd \u0baa\u0bcb\u0ba4\u0bc1\u0bae\u0bbe\u0ba9\u0ba4\u0bc1. \u0b95\u0bbf\u0bb0\u0bbe\u0b9f\u0bcd-\u0b9a\u0bbf\u0b8f\u0b8e\u0bae\u0bcd \u0bb5\u0bbf\u0bb5\u0bb0\u0bbf\u0baa\u0bcd\u0baa\u0bbe\u0ba9\u0bcd \u0bae\u0bc1\u0b95\u0bcd\u0b95\u0bbf\u0baf \u0baa\u0b95\u0bc1\u0ba4\u0bbf\u0b95\u0bb3\u0bc8 \u0ba4\u0bc6\u0bb3\u0bbf\u0bb5\u0bbe\u0b95\u0b95\u0bcd \u0b95\u0bbe\u0b9f\u0bcd\u0b9f\u0bc1\u0b95\u0bbf\u0bb1\u0ba4\u0bc1.",
+        "recommendation": "\u0b87\u0bb0\u0ba3\u0bcd\u0b9f\u0bbe\u0bae\u0bcd \u0b95\u0b9f\u0bcd\u0b9f \u0bae\u0bb0\u0bc1\u0ba4\u0bcd\u0ba4\u0bc1\u0bb5 \u0b89\u0bb1\u0bc1\u0ba4\u0bbf\u0baa\u0bcd\u0baa\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4\u0bb2\u0bc1\u0b95\u0bcd\u0b95\u0bc1 \u0b87\u0ba8\u0bcd\u0ba4 \u0bb8\u0bcd\u0b95\u0bc7\u0ba9\u0bc8 \u0ba4\u0b95\u0bc1\u0ba4\u0bbf\u0baf\u0bc1\u0bb3\u0bcd\u0bb3 \u0bae\u0bb0\u0bc1\u0ba4\u0bcd\u0ba4\u0bc1\u0bb5\u0bb0\u0bbf\u0b9f\u0bae\u0bcd \u0baa\u0b95\u0bbf\u0bb0\u0bb5\u0bc1\u0bae\u0bcd."
+      },
+      "ar": {
+        "explanation": "\u064a\u062a\u0648\u0642\u0639 \u0627\u0644\u0646\u0645\u0648\u0630\u062c Breast Cancer - Malignant \u0628\u0646\u0633\u0628\u0629 \u062f\u0642\u0629 \u062a\u0635\u0644 \u0625\u0644\u0649 58.6%. \u062c\u0648\u062f\u0629 \u0627\u0644\u0635\u0648\u0631\u0629 \u0635\u0627\u0644\u062d\u0629 \u0644\u0644\u062a\u062d\u0644\u064a\u0644. \u062a\u0648\u0636\u062d \u0627\u0644\u062e\u0631\u064a\u0637\u0629 \u0627\u0644\u062d\u0631\u0627\u0631\u064a\u0629 Grad-CAM \u0627\u0644\u0645\u0646\u0627\u0637\u0642 \u0627\u0644\u0623\u0643\u062b\u0631 \u062a\u0623\u062b\u064a\u0631\u0627\u064b.",
+        "recommendation": "\u064a\u0631\u062c\u0649 \u0645\u0634\u0627\u0631\u0643\u0629 \u0647\u0630\u0627 \u0627\u0644\u0641\u062d\u0635 \u0645\u0639 \u0637\u0628\u064a\u0628 \u0623\u0648 \u0623\u062e\u0635\u0627\u0626\u064a \u0623\u0648\u0631\u0627\u0645 \u0645\u0624\u0647\u0644 \u0644\u0644\u062d\u0635\u0648\u0644 \u0639\u0644\u0649 \u062a\u0623\u0643\u064a\u062f \u062a\u0634\u062e\u064a\u0635\u064a \u062b\u0627\u0646\u064d."
+      },
+      "ml": {
+        "explanation": "\u0d2e\u0d4b\u0d21\u0d7d 58.6% \u0d28\u0d3f\u0d36\u0d4d\u0d1a\u0d2f\u0d24\u0d2f\u0d4b\u0d1f\u0d46 Breast Cancer - Malignant \u0d2a\u0d4d\u0d30\u0d35\u0d1a\u0d3f\u0d15\u0d4d\u0d15\u0d41\u0d28\u0d4d\u0d28\u0d41. \u0d07\u0d2e\u0d47\u0d1c\u0d4d \u0d17\u0d41\u0d23\u0d28\u0d3f\u0d32\u0d35\u0d3e\u0d30\u0d02 \u0d35\u0d3f\u0d36\u0d15\u0d32\u0d28\u0d24\u0d4d\u0d24\u0d3f\u0d28\u0d4d \u0d05\u0d28\u0d41\u0d2f\u0d4b\u0d1c\u0d4d\u0d2f\u0d2e\u0d3e\u0d23\u0d4d. \u0d17\u0d4d\u0d30\u0d3e\u0d21\u0d4d-\u0d15\u0d4d\u0d2f\u0d3e\u0d02 \u0d35\u0d3f\u0d37\u0d4d\u0d35\u0d32\u0d48\u0d38\u0d7c \u0d2a\u0d4d\u0d30\u0d27\u0d3e\u0d28 \u0d2e\u0d47\u0d16\u0d32\u0d15\u0d7e \u0d35\u0d4d\u0d2f\u0d15\u0d4d\u0d24\u0d2e\u0d3e\u0d15\u0d4d\u0d15\u0d41\u0d28\u0d4d\u0d28\u0d41.",
+        "recommendation": "\u0d30\u0d23\u0d4d\u0d1f\u0d3e\u0d02 \u0d18\u0d1f\u0d4d\u0d1f \u0d38\u0d4d\u0d25\u0d3f\u0d30\u0d40\u0d15\u0d30\u0d23\u0d24\u0d4d\u0d24\u0d3f\u0d28\u0d3e\u0d2f\u0d3f \u0d08 \u0d38\u0d4d\u0d15\u0d3e\u0d7b \u0d2f\u0d4b\u0d17\u0d4d\u0d2f\u0d24\u0d2f\u0d41\u0d33\u0d4d\u0d33 \u0d12\u0d30\u0d41 \u0d21\u0d4b\u0d15\u0d4d\u0d1f\u0d31\u0d41\u0d2e\u0d3e\u0d2f\u0d4b \u0d13\u0d19\u0d4d\u0d15\u0d4b\u0d33\u0d1c\u0d3f\u0d38\u0d4d\u0d31\u0d4d\u0d31\u0d41\u0d2e\u0d3e\u0d2f\u0d4b \u0d2a\u0d19\u0d4d\u0d15\u0d3f\u0d1f\u0d41\u0d15."
+      },
+      "kn": {
+        "explanation": "\u0cae\u0cbe\u0ca1\u0cc6\u0cb2\u0ccd 58.6% \u0ca8\u0cbf\u0c96\u0cb0\u0ca4\u0cc6\u0caf\u0cca\u0c82\u0ca6\u0cbf\u0c97\u0cc6 Breast Cancer - Malignant \u0c85\u0ca8\u0ccd\u0ca8\u0cc1 \u0cae\u0cc1\u0ca8\u0ccd\u0cb8\u0cc2\u0c9a\u0cbf\u0cb8\u0cc1\u0ca4\u0ccd\u0ca4\u0ca6\u0cc6. \u0c87\u0cae\u0cc7\u0c9c\u0ccd \u0c97\u0cc1\u0ca3\u0cae\u0c9f\u0ccd\u0c9f \u0cb5\u0cbf\u0cb6\u0ccd\u0cb2\u0cc7\u0cb7\u0ca3\u0cc6\u0c97\u0cc6 \u0cb8\u0cc2\u0c95\u0ccd\u0ca4\u0cb5\u0cbe\u0c97\u0cbf\u0ca6\u0cc6. \u0c97\u0ccd\u0cb0\u0cbe\u0ca1\u0ccd-CAM \u0ca6\u0cc3\u0cb6\u0ccd\u0caf\u0cc0\u0c95\u0cb0\u0ca3\u0cb5\u0cc1 \u0caa\u0ccd\u0cb0\u0cae\u0cc1\u0c96 \u0caa\u0ccd\u0cb0\u0ca6\u0cc7\u0cb6\u0c97\u0cb3\u0ca8\u0ccd\u0ca8\u0cc1 \u0cb8\u0ccd\u0caa\u0cb7\u0ccd\u0c9f\u0caa\u0ca1\u0cbf\u0cb8\u0cc1\u0ca4\u0ccd\u0ca4\u0ca6\u0cc6.",
+        "recommendation": "\u0ca6\u0ccd\u0cb5\u0cbf\u0ca4\u0cc0\u0caf \u0cb0\u0ccb\u0c97\u0ca8\u0cbf\u0cb0\u0ccd\u0ca3\u0caf \u0ca6\u0cc3\u0ca2\u0cc0\u0c95\u0cb0\u0ca3\u0c95\u0ccd\u0c95\u0cbe\u0c97\u0cbf \u0c88 \u0cb8\u0ccd\u0c95\u0ccd\u0caf\u0cbe\u0ca8\u0ccd \u0c85\u0ca8\u0ccd\u0ca8\u0cc1 \u0c85\u0cb0\u0ccd\u0cb9 \u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0\u0cc1 \u0c85\u0ca5\u0cb5\u0cbe \u0c86\u0c82\u0c95\u0cbe\u0cb2\u0c9c\u0cbf\u0cb8\u0ccd\u0c9f\u0ccd \u0c85\u0cb5\u0cb0\u0cca\u0c82\u0ca6\u0cbf\u0c97\u0cc6 \u0cb9\u0c82\u0c9a\u0cbf\u0c95\u0cca\u0cb3\u0ccd\u0cb3\u0cbf."
+      }
+    },
+    "comments": [],
+    "pdf_path": "static/reports_pdf/MediScan_Report_dac3863b_en.pdf",
+    "gdrive_status": "Saved Locally (Pending Google Drive API Credentials)",
+    "drive_url": null,
+    "email_status": "Email credentials not configured in environment. Report generated & saved locally."
+  },
+  {
+    "report_id": "5c7d2f341b424498adb6f5ce74d08765",
+    "qr_token": "61c0a052a7434424b6cb3599e7cd33ff",
+    "timestamp": 1784871576870,
+    "patient_name": "Likhith",
+    "patient_age": "20",
+    "patient_gender": "Male",
+    "patient_email": "23501a1204@pvpsit.ac.in",
+    "last_visit_date": "2026-07-24",
+    "next_visit_date": "2026-08-23",
+    "patient_id": "1234",
+    "image_path": "static/uploads/Screenshot_2026-07-23_202600.png",
+    "cancer_type": "brain",
+    "auto_type": "brain",
+    "auto_confidence": 1.0,
+    "ensemble_type": "brain",
+    "ensemble_confidence": 1.0,
+    "consensus": true,
+    "confidence_map": {
+      "brain": 1.0,
+      "breast": 0.0,
+      "lung": 0.0,
+      "skin": 0.0
+    },
+    "quality_ok": true,
+    "quality_message": "",
+    "label": "Brain Tumor - Pituitary",
+    "confidence_pct": 63.38,
+    "risk": "Moderate",
+    "stage": "Stage II",
+    "severity_score": 68,
+    "explanation": "Model predicts Brain Tumor - Pituitary with 63.4% confidence. Image quality is acceptable for analysis. The system compared an automatic cancer type detector with individual model scores and selected brain via ensemble voting. The automatic and ensemble predictions are in agreement. Grad-CAM explains which scan regions influenced the model.",
+    "translations": {
+      "en": {
+        "explanation": "Model predicts Brain Tumor - Pituitary with 63.4% confidence. Image quality is acceptable for analysis. Grad-CAM heatmaps highlight key diagnostic features for clinical review.",
+        "recommendation": "Share this scan with a qualified physician or oncologist for secondary diagnostic confirmation."
+      },
+      "es": {
+        "explanation": "El modelo predice Brain Tumor - Pituitary con un 63.4% de confianza. La calidad de imagen es adecuada. El mapa de calor Grad-CAM destaca \u00e1reas clave para revisi\u00f3n cl\u00ednica.",
+        "recommendation": "Comparta este escaneo con un m\u00e9dico u onc\u00f3logo calificado para la confirmaci\u00f3n diagn\u00f3stica secundaria."
+      },
+      "fr": {
+        "explanation": "Le mod\u00e8le pr\u00e9dit Brain Tumor - Pituitary avec une confiance de 63.4%. La qualit\u00e9 de l'image est acceptable. La carte thermique Grad-CAM met en \u00e9vidence les zones cl\u00e9s.",
+        "recommendation": "Partagez ce scanner avec un m\u00e9decin ou un oncologue qualifi\u00e9 pour une confirmation diagnostique secondaire."
+      },
+      "de": {
+        "explanation": "Das Modell sagt Brain Tumor - Pituitary mit 63.4% Sicherheit voraus. Die Bildqualit\u00e4t ist akzeptabel. Grad-CAM-Heatmaps heben wichtige diagnostische Merkmale hervor.",
+        "recommendation": "Teilen Sie diesen Scan mit einem qualifizierten Arzt oder Onkologen zur sekund\u00e4ren Diagnosebest\u00e4tigung."
+      },
+      "hi": {
+        "explanation": "\u092e\u0949\u0921\u0932 63.4% \u0938\u091f\u0940\u0915\u0924\u093e \u0915\u0947 \u0938\u093e\u0925 Brain Tumor - Pituitary \u0915\u093e \u0905\u0928\u0941\u092e\u093e\u0928 \u0932\u0917\u093e\u0924\u093e \u0939\u0948\u0964 \u091b\u0935\u093f \u0915\u0940 \u0917\u0941\u0923\u0935\u0924\u094d\u0924\u093e \u0935\u093f\u0936\u094d\u0932\u0947\u0937\u0923 \u0915\u0947 \u0932\u093f\u090f \u0938\u094d\u0935\u0940\u0915\u093e\u0930\u094d\u092f \u0939\u0948\u0964 \u0917\u094d\u0930\u0948\u0921-\u0938\u0940\u090f\u090f\u092e \u092a\u094d\u0930\u092d\u093e\u0935\u093f\u0924 \u0915\u094d\u0937\u0947\u0924\u094d\u0930\u094b\u0902 \u0915\u094b \u0938\u094d\u092a\u0937\u094d\u091f \u0915\u0930\u0924\u093e \u0939\u0948\u0964",
+        "recommendation": "\u0926\u094d\u0935\u093f\u0924\u0940\u092f\u0915 \u0928\u0948\u0926\u093e\u0928\u093f\u0915 \u092a\u0941\u0937\u094d\u091f\u093f \u0915\u0947 \u0932\u093f\u090f \u0907\u0938 \u0938\u094d\u0915\u0948\u0928 \u0915\u094b \u0915\u093f\u0938\u0940 \u092f\u094b\u0917\u094d\u092f \u0921\u0949\u0915\u094d\u091f\u0930 \u092f\u093e \u0911\u0928\u094d\u0915\u094b\u0932\u0949\u091c\u093f\u0938\u094d\u091f \u0915\u0947 \u0938\u093e\u0925 \u0938\u093e\u091d\u093e \u0915\u0930\u0947\u0902\u0964"
+      },
+      "te": {
+        "explanation": "\u0c2e\u0c4b\u0c21\u0c32\u0c4d 63.4% \u0c16\u0c1a\u0c4d\u0c1a\u0c3f\u0c24\u0c24\u0c4d\u0c35\u0c02\u0c24\u0c4b Brain Tumor - Pituitary\u0c28\u0c3f \u0c05\u0c02\u0c1a\u0c28\u0c3e \u0c35\u0c47\u0c38\u0c4d\u0c24\u0c41\u0c02\u0c26\u0c3f. \u0c35\u0c3f\u0c36\u0c4d\u0c32\u0c47\u0c37\u0c23\u0c15\u0c41 \u0c07\u0c2e\u0c47\u0c1c\u0c4d \u0c28\u0c3e\u0c23\u0c4d\u0c2f\u0c24 \u0c2c\u0c3e\u0c17\u0c41\u0c02\u0c26\u0c3f. \u0c17\u0c4d\u0c30\u0c3e\u0c21\u0c4d-\u0c38\u0c3f\u0c0e\u0c0e\u0c2e\u0c4d \u0c35\u0c3f\u0c1c\u0c41\u0c35\u0c32\u0c48\u0c1c\u0c30\u0c4d \u0c2a\u0c4d\u0c30\u0c2d\u0c3e\u0c35\u0c3f\u0c24 \u0c2a\u0c4d\u0c30\u0c3e\u0c02\u0c24\u0c3e\u0c32\u0c28\u0c41 \u0c38\u0c4d\u0c2a\u0c37\u0c4d\u0c1f\u0c02\u0c17\u0c3e \u0c35\u0c3f\u0c35\u0c30\u0c3f\u0c38\u0c4d\u0c24\u0c41\u0c02\u0c26\u0c3f.",
+        "recommendation": "\u0c30\u0c46\u0c02\u0c21\u0c35 \u0c35\u0c48\u0c26\u0c4d\u0c2f \u0c05\u0c2d\u0c3f\u0c2a\u0c4d\u0c30\u0c3e\u0c2f\u0c02 \u0c2e\u0c30\u0c3f\u0c2f\u0c41 \u0c28\u0c3f\u0c30\u0c4d\u0c27\u0c3e\u0c30\u0c23 \u0c15\u0c4b\u0c38\u0c02 \u0c08 \u0c38\u0c4d\u0c15\u0c3e\u0c28\u0c4d\u200c\u0c28\u0c41 \u0c05\u0c30\u0c4d\u0c39\u0c24 \u0c15\u0c32\u0c3f\u0c17\u0c3f\u0c28 \u0c35\u0c48\u0c26\u0c4d\u0c2f\u0c41\u0c21\u0c3f\u0c15\u0c3f \u0c1a\u0c42\u0c2a\u0c3f\u0c02\u0c1a\u0c02\u0c21\u0c3f."
+      },
+      "ta": {
+        "explanation": "\u0bae\u0bbe\u0b9f\u0bb2\u0bcd 63.4% \u0ba4\u0bc1\u0bb2\u0bcd\u0bb2\u0bbf\u0baf\u0ba4\u0bcd\u0ba4\u0bc1\u0b9f\u0ba9\u0bcd Brain Tumor - Pituitary \u0b95\u0ba3\u0bbf\u0ba4\u0bcd\u0ba4\u0bc1\u0bb3\u0bcd\u0bb3\u0ba4\u0bc1. \u0baa\u0b9f\u0ba4\u0bcd\u0ba4\u0bbf\u0ba9\u0bcd \u0ba4\u0bb0\u0bae\u0bcd \u0baa\u0bcb\u0ba4\u0bc1\u0bae\u0bbe\u0ba9\u0ba4\u0bc1. \u0b95\u0bbf\u0bb0\u0bbe\u0b9f\u0bcd-\u0b9a\u0bbf\u0b8f\u0b8e\u0bae\u0bcd \u0bb5\u0bbf\u0bb5\u0bb0\u0bbf\u0baa\u0bcd\u0baa\u0bbe\u0ba9\u0bcd \u0bae\u0bc1\u0b95\u0bcd\u0b95\u0bbf\u0baf \u0baa\u0b95\u0bc1\u0ba4\u0bbf\u0b95\u0bb3\u0bc8 \u0ba4\u0bc6\u0bb3\u0bbf\u0bb5\u0bbe\u0b95\u0b95\u0bcd \u0b95\u0bbe\u0b9f\u0bcd\u0b9f\u0bc1\u0b95\u0bbf\u0bb1\u0ba4\u0bc1.",
+        "recommendation": "\u0b87\u0bb0\u0ba3\u0bcd\u0b9f\u0bbe\u0bae\u0bcd \u0b95\u0b9f\u0bcd\u0b9f \u0bae\u0bb0\u0bc1\u0ba4\u0bcd\u0ba4\u0bc1\u0bb5 \u0b89\u0bb1\u0bc1\u0ba4\u0bbf\u0baa\u0bcd\u0baa\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4\u0bb2\u0bc1\u0b95\u0bcd\u0b95\u0bc1 \u0b87\u0ba8\u0bcd\u0ba4 \u0bb8\u0bcd\u0b95\u0bc7\u0ba9\u0bc8 \u0ba4\u0b95\u0bc1\u0ba4\u0bbf\u0baf\u0bc1\u0bb3\u0bcd\u0bb3 \u0bae\u0bb0\u0bc1\u0ba4\u0bcd\u0ba4\u0bc1\u0bb5\u0bb0\u0bbf\u0b9f\u0bae\u0bcd \u0baa\u0b95\u0bbf\u0bb0\u0bb5\u0bc1\u0bae\u0bcd."
+      },
+      "ar": {
+        "explanation": "\u064a\u062a\u0648\u0642\u0639 \u0627\u0644\u0646\u0645\u0648\u0630\u062c Brain Tumor - Pituitary \u0628\u0646\u0633\u0628\u0629 \u062f\u0642\u0629 \u062a\u0635\u0644 \u0625\u0644\u0649 63.4%. \u062c\u0648\u062f\u0629 \u0627\u0644\u0635\u0648\u0631\u0629 \u0635\u0627\u0644\u062d\u0629 \u0644\u0644\u062a\u062d\u0644\u064a\u0644. \u062a\u0648\u0636\u062d \u0627\u0644\u062e\u0631\u064a\u0637\u0629 \u0627\u0644\u062d\u0631\u0627\u0631\u064a\u0629 Grad-CAM \u0627\u0644\u0645\u0646\u0627\u0637\u0642 \u0627\u0644\u0623\u0643\u062b\u0631 \u062a\u0623\u062b\u064a\u0631\u0627\u064b.",
+        "recommendation": "\u064a\u0631\u062c\u0649 \u0645\u0634\u0627\u0631\u0643\u0629 \u0647\u0630\u0627 \u0627\u0644\u0641\u062d\u0635 \u0645\u0639 \u0637\u0628\u064a\u0628 \u0623\u0648 \u0623\u062e\u0635\u0627\u0626\u064a \u0623\u0648\u0631\u0627\u0645 \u0645\u0624\u0647\u0644 \u0644\u0644\u062d\u0635\u0648\u0644 \u0639\u0644\u0649 \u062a\u0623\u0643\u064a\u062f \u062a\u0634\u062e\u064a\u0635\u064a \u062b\u0627\u0646\u064d."
+      },
+      "ml": {
+        "explanation": "\u0d2e\u0d4b\u0d21\u0d7d 63.4% \u0d28\u0d3f\u0d36\u0d4d\u0d1a\u0d2f\u0d24\u0d2f\u0d4b\u0d1f\u0d46 Brain Tumor - Pituitary \u0d2a\u0d4d\u0d30\u0d35\u0d1a\u0d3f\u0d15\u0d4d\u0d15\u0d41\u0d28\u0d4d\u0d28\u0d41. \u0d07\u0d2e\u0d47\u0d1c\u0d4d \u0d17\u0d41\u0d23\u0d28\u0d3f\u0d32\u0d35\u0d3e\u0d30\u0d02 \u0d35\u0d3f\u0d36\u0d15\u0d32\u0d28\u0d24\u0d4d\u0d24\u0d3f\u0d28\u0d4d \u0d05\u0d28\u0d41\u0d2f\u0d4b\u0d1c\u0d4d\u0d2f\u0d2e\u0d3e\u0d23\u0d4d. \u0d17\u0d4d\u0d30\u0d3e\u0d21\u0d4d-\u0d15\u0d4d\u0d2f\u0d3e\u0d02 \u0d35\u0d3f\u0d37\u0d4d\u0d35\u0d32\u0d48\u0d38\u0d7c \u0d2a\u0d4d\u0d30\u0d27\u0d3e\u0d28 \u0d2e\u0d47\u0d16\u0d32\u0d15\u0d7e \u0d35\u0d4d\u0d2f\u0d15\u0d4d\u0d24\u0d2e\u0d3e\u0d15\u0d4d\u0d15\u0d41\u0d28\u0d4d\u0d28\u0d41.",
+        "recommendation": "\u0d30\u0d23\u0d4d\u0d1f\u0d3e\u0d02 \u0d18\u0d1f\u0d4d\u0d1f \u0d38\u0d4d\u0d25\u0d3f\u0d30\u0d40\u0d15\u0d30\u0d23\u0d24\u0d4d\u0d24\u0d3f\u0d28\u0d3e\u0d2f\u0d3f \u0d08 \u0d38\u0d4d\u0d15\u0d3e\u0d7b \u0d2f\u0d4b\u0d17\u0d4d\u0d2f\u0d24\u0d2f\u0d41\u0d33\u0d4d\u0d33 \u0d12\u0d30\u0d41 \u0d21\u0d4b\u0d15\u0d4d\u0d1f\u0d31\u0d41\u0d2e\u0d3e\u0d2f\u0d4b \u0d13\u0d19\u0d4d\u0d15\u0d4b\u0d33\u0d1c\u0d3f\u0d38\u0d4d\u0d31\u0d4d\u0d31\u0d41\u0d2e\u0d3e\u0d2f\u0d4b \u0d2a\u0d19\u0d4d\u0d15\u0d3f\u0d1f\u0d41\u0d15."
+      },
+      "kn": {
+        "explanation": "\u0cae\u0cbe\u0ca1\u0cc6\u0cb2\u0ccd 63.4% \u0ca8\u0cbf\u0c96\u0cb0\u0ca4\u0cc6\u0caf\u0cca\u0c82\u0ca6\u0cbf\u0c97\u0cc6 Brain Tumor - Pituitary \u0c85\u0ca8\u0ccd\u0ca8\u0cc1 \u0cae\u0cc1\u0ca8\u0ccd\u0cb8\u0cc2\u0c9a\u0cbf\u0cb8\u0cc1\u0ca4\u0ccd\u0ca4\u0ca6\u0cc6. \u0c87\u0cae\u0cc7\u0c9c\u0ccd \u0c97\u0cc1\u0ca3\u0cae\u0c9f\u0ccd\u0c9f \u0cb5\u0cbf\u0cb6\u0ccd\u0cb2\u0cc7\u0cb7\u0ca3\u0cc6\u0c97\u0cc6 \u0cb8\u0cc2\u0c95\u0ccd\u0ca4\u0cb5\u0cbe\u0c97\u0cbf\u0ca6\u0cc6. \u0c97\u0ccd\u0cb0\u0cbe\u0ca1\u0ccd-CAM \u0ca6\u0cc3\u0cb6\u0ccd\u0caf\u0cc0\u0c95\u0cb0\u0ca3\u0cb5\u0cc1 \u0caa\u0ccd\u0cb0\u0cae\u0cc1\u0c96 \u0caa\u0ccd\u0cb0\u0ca6\u0cc7\u0cb6\u0c97\u0cb3\u0ca8\u0ccd\u0ca8\u0cc1 \u0cb8\u0ccd\u0caa\u0cb7\u0ccd\u0c9f\u0caa\u0ca1\u0cbf\u0cb8\u0cc1\u0ca4\u0ccd\u0ca4\u0ca6\u0cc6.",
+        "recommendation": "\u0ca6\u0ccd\u0cb5\u0cbf\u0ca4\u0cc0\u0caf \u0cb0\u0ccb\u0c97\u0ca8\u0cbf\u0cb0\u0ccd\u0ca3\u0caf \u0ca6\u0cc3\u0ca2\u0cc0\u0c95\u0cb0\u0ca3\u0c95\u0ccd\u0c95\u0cbe\u0c97\u0cbf \u0c88 \u0cb8\u0ccd\u0c95\u0ccd\u0caf\u0cbe\u0ca8\u0ccd \u0c85\u0ca8\u0ccd\u0ca8\u0cc1 \u0c85\u0cb0\u0ccd\u0cb9 \u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0\u0cc1 \u0c85\u0ca5\u0cb5\u0cbe \u0c86\u0c82\u0c95\u0cbe\u0cb2\u0c9c\u0cbf\u0cb8\u0ccd\u0c9f\u0ccd \u0c85\u0cb5\u0cb0\u0cca\u0c82\u0ca6\u0cbf\u0c97\u0cc6 \u0cb9\u0c82\u0c9a\u0cbf\u0c95\u0cca\u0cb3\u0ccd\u0cb3\u0cbf."
+      }
+    },
+    "comments": [],
+    "pdf_path": "static/reports_pdf/MediScan_Report_5c7d2f34_en.pdf",
+    "gdrive_status": "Saved Locally (Pending Google Drive API Credentials)",
+    "drive_url": null,
+    "email_status": "Email credentials not configured in environment. Report generated & saved locally."
+  },
+  {
+    "report_id": "d34aa9a06e90487e80daf5288c1328a9",
+    "qr_token": "e02b964dd8594994b00b4fd12ea07628",
+    "timestamp": 1784871544251,
+    "patient_name": "Likhith",
+    "patient_age": "20",
+    "patient_gender": "Male",
+    "patient_email": "23501a1204@pvpsit.ac.in",
+    "last_visit_date": "2026-07-24",
+    "next_visit_date": "2027-01-20",
+    "patient_id": "1234",
+    "image_path": "static/uploads/Screenshot_2026-02-20_082555.png",
+    "cancer_type": "skin",
+    "auto_type": "skin",
+    "auto_confidence": 1.0,
+    "ensemble_type": "skin",
+    "ensemble_confidence": 1.0,
+    "consensus": true,
+    "confidence_map": {
+      "brain": 1.9822494806909667e-20,
+      "breast": 1.0180612863147642e-12,
+      "lung": 9.45174819487471e-13,
+      "skin": 1.0
+    },
+    "quality_ok": false,
+    "quality_message": "Image Quality: Poor. Please upload a clearer image.",
+    "label": "Skin Cancer - Benign",
+    "confidence_pct": 67.06,
+    "risk": "Low",
+    "stage": "Stage 0",
+    "severity_score": 30,
+    "explanation": "Model predicts Skin Cancer - Benign with 67.1% confidence. Image Quality: Poor. Please upload a clearer image. The system compared an automatic cancer type detector with individual model scores and selected skin via ensemble voting. The automatic and ensemble predictions are in agreement. Grad-CAM explains which scan regions influenced the model.",
+    "translations": {
+      "en": {
+        "explanation": "Model predicts Skin Cancer - Benign with 67.1% confidence. Image quality is acceptable for analysis. Grad-CAM heatmaps highlight key diagnostic features for clinical review.",
+        "recommendation": "Share this scan with a qualified physician or oncologist for secondary diagnostic confirmation."
+      },
+      "es": {
+        "explanation": "El modelo predice Skin Cancer - Benign con un 67.1% de confianza. La calidad de imagen es adecuada. El mapa de calor Grad-CAM destaca \u00e1reas clave para revisi\u00f3n cl\u00ednica.",
+        "recommendation": "Comparta este escaneo con un m\u00e9dico u onc\u00f3logo calificado para la confirmaci\u00f3n diagn\u00f3stica secundaria."
+      },
+      "fr": {
+        "explanation": "Le mod\u00e8le pr\u00e9dit Skin Cancer - Benign avec une confiance de 67.1%. La qualit\u00e9 de l'image est acceptable. La carte thermique Grad-CAM met en \u00e9vidence les zones cl\u00e9s.",
+        "recommendation": "Partagez ce scanner avec un m\u00e9decin ou un oncologue qualifi\u00e9 pour une confirmation diagnostique secondaire."
+      },
+      "de": {
+        "explanation": "Das Modell sagt Skin Cancer - Benign mit 67.1% Sicherheit voraus. Die Bildqualit\u00e4t ist akzeptabel. Grad-CAM-Heatmaps heben wichtige diagnostische Merkmale hervor.",
+        "recommendation": "Teilen Sie diesen Scan mit einem qualifizierten Arzt oder Onkologen zur sekund\u00e4ren Diagnosebest\u00e4tigung."
+      },
+      "hi": {
+        "explanation": "\u092e\u0949\u0921\u0932 67.1% \u0938\u091f\u0940\u0915\u0924\u093e \u0915\u0947 \u0938\u093e\u0925 Skin Cancer - Benign \u0915\u093e \u0905\u0928\u0941\u092e\u093e\u0928 \u0932\u0917\u093e\u0924\u093e \u0939\u0948\u0964 \u091b\u0935\u093f \u0915\u0940 \u0917\u0941\u0923\u0935\u0924\u094d\u0924\u093e \u0935\u093f\u0936\u094d\u0932\u0947\u0937\u0923 \u0915\u0947 \u0932\u093f\u090f \u0938\u094d\u0935\u0940\u0915\u093e\u0930\u094d\u092f \u0939\u0948\u0964 \u0917\u094d\u0930\u0948\u0921-\u0938\u0940\u090f\u090f\u092e \u092a\u094d\u0930\u092d\u093e\u0935\u093f\u0924 \u0915\u094d\u0937\u0947\u0924\u094d\u0930\u094b\u0902 \u0915\u094b \u0938\u094d\u092a\u0937\u094d\u091f \u0915\u0930\u0924\u093e \u0939\u0948\u0964",
+        "recommendation": "\u0926\u094d\u0935\u093f\u0924\u0940\u092f\u0915 \u0928\u0948\u0926\u093e\u0928\u093f\u0915 \u092a\u0941\u0937\u094d\u091f\u093f \u0915\u0947 \u0932\u093f\u090f \u0907\u0938 \u0938\u094d\u0915\u0948\u0928 \u0915\u094b \u0915\u093f\u0938\u0940 \u092f\u094b\u0917\u094d\u092f \u0921\u0949\u0915\u094d\u091f\u0930 \u092f\u093e \u0911\u0928\u094d\u0915\u094b\u0932\u0949\u091c\u093f\u0938\u094d\u091f \u0915\u0947 \u0938\u093e\u0925 \u0938\u093e\u091d\u093e \u0915\u0930\u0947\u0902\u0964"
+      },
+      "te": {
+        "explanation": "\u0c2e\u0c4b\u0c21\u0c32\u0c4d 67.1% \u0c16\u0c1a\u0c4d\u0c1a\u0c3f\u0c24\u0c24\u0c4d\u0c35\u0c02\u0c24\u0c4b Skin Cancer - Benign\u0c28\u0c3f \u0c05\u0c02\u0c1a\u0c28\u0c3e \u0c35\u0c47\u0c38\u0c4d\u0c24\u0c41\u0c02\u0c26\u0c3f. \u0c35\u0c3f\u0c36\u0c4d\u0c32\u0c47\u0c37\u0c23\u0c15\u0c41 \u0c07\u0c2e\u0c47\u0c1c\u0c4d \u0c28\u0c3e\u0c23\u0c4d\u0c2f\u0c24 \u0c2c\u0c3e\u0c17\u0c41\u0c02\u0c26\u0c3f. \u0c17\u0c4d\u0c30\u0c3e\u0c21\u0c4d-\u0c38\u0c3f\u0c0e\u0c0e\u0c2e\u0c4d \u0c35\u0c3f\u0c1c\u0c41\u0c35\u0c32\u0c48\u0c1c\u0c30\u0c4d \u0c2a\u0c4d\u0c30\u0c2d\u0c3e\u0c35\u0c3f\u0c24 \u0c2a\u0c4d\u0c30\u0c3e\u0c02\u0c24\u0c3e\u0c32\u0c28\u0c41 \u0c38\u0c4d\u0c2a\u0c37\u0c4d\u0c1f\u0c02\u0c17\u0c3e \u0c35\u0c3f\u0c35\u0c30\u0c3f\u0c38\u0c4d\u0c24\u0c41\u0c02\u0c26\u0c3f.",
+        "recommendation": "\u0c30\u0c46\u0c02\u0c21\u0c35 \u0c35\u0c48\u0c26\u0c4d\u0c2f \u0c05\u0c2d\u0c3f\u0c2a\u0c4d\u0c30\u0c3e\u0c2f\u0c02 \u0c2e\u0c30\u0c3f\u0c2f\u0c41 \u0c28\u0c3f\u0c30\u0c4d\u0c27\u0c3e\u0c30\u0c23 \u0c15\u0c4b\u0c38\u0c02 \u0c08 \u0c38\u0c4d\u0c15\u0c3e\u0c28\u0c4d\u200c\u0c28\u0c41 \u0c05\u0c30\u0c4d\u0c39\u0c24 \u0c15\u0c32\u0c3f\u0c17\u0c3f\u0c28 \u0c35\u0c48\u0c26\u0c4d\u0c2f\u0c41\u0c21\u0c3f\u0c15\u0c3f \u0c1a\u0c42\u0c2a\u0c3f\u0c02\u0c1a\u0c02\u0c21\u0c3f."
+      },
+      "ta": {
+        "explanation": "\u0bae\u0bbe\u0b9f\u0bb2\u0bcd 67.1% \u0ba4\u0bc1\u0bb2\u0bcd\u0bb2\u0bbf\u0baf\u0ba4\u0bcd\u0ba4\u0bc1\u0b9f\u0ba9\u0bcd Skin Cancer - Benign \u0b95\u0ba3\u0bbf\u0ba4\u0bcd\u0ba4\u0bc1\u0bb3\u0bcd\u0bb3\u0ba4\u0bc1. \u0baa\u0b9f\u0ba4\u0bcd\u0ba4\u0bbf\u0ba9\u0bcd \u0ba4\u0bb0\u0bae\u0bcd \u0baa\u0bcb\u0ba4\u0bc1\u0bae\u0bbe\u0ba9\u0ba4\u0bc1. \u0b95\u0bbf\u0bb0\u0bbe\u0b9f\u0bcd-\u0b9a\u0bbf\u0b8f\u0b8e\u0bae\u0bcd \u0bb5\u0bbf\u0bb5\u0bb0\u0bbf\u0baa\u0bcd\u0baa\u0bbe\u0ba9\u0bcd \u0bae\u0bc1\u0b95\u0bcd\u0b95\u0bbf\u0baf \u0baa\u0b95\u0bc1\u0ba4\u0bbf\u0b95\u0bb3\u0bc8 \u0ba4\u0bc6\u0bb3\u0bbf\u0bb5\u0bbe\u0b95\u0b95\u0bcd \u0b95\u0bbe\u0b9f\u0bcd\u0b9f\u0bc1\u0b95\u0bbf\u0bb1\u0ba4\u0bc1.",
+        "recommendation": "\u0b87\u0bb0\u0ba3\u0bcd\u0b9f\u0bbe\u0bae\u0bcd \u0b95\u0b9f\u0bcd\u0b9f \u0bae\u0bb0\u0bc1\u0ba4\u0bcd\u0ba4\u0bc1\u0bb5 \u0b89\u0bb1\u0bc1\u0ba4\u0bbf\u0baa\u0bcd\u0baa\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4\u0bb2\u0bc1\u0b95\u0bcd\u0b95\u0bc1 \u0b87\u0ba8\u0bcd\u0ba4 \u0bb8\u0bcd\u0b95\u0bc7\u0ba9\u0bc8 \u0ba4\u0b95\u0bc1\u0ba4\u0bbf\u0baf\u0bc1\u0bb3\u0bcd\u0bb3 \u0bae\u0bb0\u0bc1\u0ba4\u0bcd\u0ba4\u0bc1\u0bb5\u0bb0\u0bbf\u0b9f\u0bae\u0bcd \u0baa\u0b95\u0bbf\u0bb0\u0bb5\u0bc1\u0bae\u0bcd."
+      },
+      "ar": {
+        "explanation": "\u064a\u062a\u0648\u0642\u0639 \u0627\u0644\u0646\u0645\u0648\u0630\u062c Skin Cancer - Benign \u0628\u0646\u0633\u0628\u0629 \u062f\u0642\u0629 \u062a\u0635\u0644 \u0625\u0644\u0649 67.1%. \u062c\u0648\u062f\u0629 \u0627\u0644\u0635\u0648\u0631\u0629 \u0635\u0627\u0644\u062d\u0629 \u0644\u0644\u062a\u062d\u0644\u064a\u0644. \u062a\u0648\u0636\u062d \u0627\u0644\u062e\u0631\u064a\u0637\u0629 \u0627\u0644\u062d\u0631\u0627\u0631\u064a\u0629 Grad-CAM \u0627\u0644\u0645\u0646\u0627\u0637\u0642 \u0627\u0644\u0623\u0643\u062b\u0631 \u062a\u0623\u062b\u064a\u0631\u0627\u064b.",
+        "recommendation": "\u064a\u0631\u062c\u0649 \u0645\u0634\u0627\u0631\u0643\u0629 \u0647\u0630\u0627 \u0627\u0644\u0641\u062d\u0635 \u0645\u0639 \u0637\u0628\u064a\u0628 \u0623\u0648 \u0623\u062e\u0635\u0627\u0626\u064a \u0623\u0648\u0631\u0627\u0645 \u0645\u0624\u0647\u0644 \u0644\u0644\u062d\u0635\u0648\u0644 \u0639\u0644\u0649 \u062a\u0623\u0643\u064a\u062f \u062a\u0634\u062e\u064a\u0635\u064a \u062b\u0627\u0646\u064d."
+      },
+      "ml": {
+        "explanation": "\u0d2e\u0d4b\u0d21\u0d7d 67.1% \u0d28\u0d3f\u0d36\u0d4d\u0d1a\u0d2f\u0d24\u0d2f\u0d4b\u0d1f\u0d46 Skin Cancer - Benign \u0d2a\u0d4d\u0d30\u0d35\u0d1a\u0d3f\u0d15\u0d4d\u0d15\u0d41\u0d28\u0d4d\u0d28\u0d41. \u0d07\u0d2e\u0d47\u0d1c\u0d4d \u0d17\u0d41\u0d23\u0d28\u0d3f\u0d32\u0d35\u0d3e\u0d30\u0d02 \u0d35\u0d3f\u0d36\u0d15\u0d32\u0d28\u0d24\u0d4d\u0d24\u0d3f\u0d28\u0d4d \u0d05\u0d28\u0d41\u0d2f\u0d4b\u0d1c\u0d4d\u0d2f\u0d2e\u0d3e\u0d23\u0d4d. \u0d17\u0d4d\u0d30\u0d3e\u0d21\u0d4d-\u0d15\u0d4d\u0d2f\u0d3e\u0d02 \u0d35\u0d3f\u0d37\u0d4d\u0d35\u0d32\u0d48\u0d38\u0d7c \u0d2a\u0d4d\u0d30\u0d27\u0d3e\u0d28 \u0d2e\u0d47\u0d16\u0d32\u0d15\u0d7e \u0d35\u0d4d\u0d2f\u0d15\u0d4d\u0d24\u0d2e\u0d3e\u0d15\u0d4d\u0d15\u0d41\u0d28\u0d4d\u0d28\u0d41.",
+        "recommendation": "\u0d30\u0d23\u0d4d\u0d1f\u0d3e\u0d02 \u0d18\u0d1f\u0d4d\u0d1f \u0d38\u0d4d\u0d25\u0d3f\u0d30\u0d40\u0d15\u0d30\u0d23\u0d24\u0d4d\u0d24\u0d3f\u0d28\u0d3e\u0d2f\u0d3f \u0d08 \u0d38\u0d4d\u0d15\u0d3e\u0d7b \u0d2f\u0d4b\u0d17\u0d4d\u0d2f\u0d24\u0d2f\u0d41\u0d33\u0d4d\u0d33 \u0d12\u0d30\u0d41 \u0d21\u0d4b\u0d15\u0d4d\u0d1f\u0d31\u0d41\u0d2e\u0d3e\u0d2f\u0d4b \u0d13\u0d19\u0d4d\u0d15\u0d4b\u0d33\u0d1c\u0d3f\u0d38\u0d4d\u0d31\u0d4d\u0d31\u0d41\u0d2e\u0d3e\u0d2f\u0d4b \u0d2a\u0d19\u0d4d\u0d15\u0d3f\u0d1f\u0d41\u0d15."
+      },
+      "kn": {
+        "explanation": "\u0cae\u0cbe\u0ca1\u0cc6\u0cb2\u0ccd 67.1% \u0ca8\u0cbf\u0c96\u0cb0\u0ca4\u0cc6\u0caf\u0cca\u0c82\u0ca6\u0cbf\u0c97\u0cc6 Skin Cancer - Benign \u0c85\u0ca8\u0ccd\u0ca8\u0cc1 \u0cae\u0cc1\u0ca8\u0ccd\u0cb8\u0cc2\u0c9a\u0cbf\u0cb8\u0cc1\u0ca4\u0ccd\u0ca4\u0ca6\u0cc6. \u0c87\u0cae\u0cc7\u0c9c\u0ccd \u0c97\u0cc1\u0ca3\u0cae\u0c9f\u0ccd\u0c9f \u0cb5\u0cbf\u0cb6\u0ccd\u0cb2\u0cc7\u0cb7\u0ca3\u0cc6\u0c97\u0cc6 \u0cb8\u0cc2\u0c95\u0ccd\u0ca4\u0cb5\u0cbe\u0c97\u0cbf\u0ca6\u0cc6. \u0c97\u0ccd\u0cb0\u0cbe\u0ca1\u0ccd-CAM \u0ca6\u0cc3\u0cb6\u0ccd\u0caf\u0cc0\u0c95\u0cb0\u0ca3\u0cb5\u0cc1 \u0caa\u0ccd\u0cb0\u0cae\u0cc1\u0c96 \u0caa\u0ccd\u0cb0\u0ca6\u0cc7\u0cb6\u0c97\u0cb3\u0ca8\u0ccd\u0ca8\u0cc1 \u0cb8\u0ccd\u0caa\u0cb7\u0ccd\u0c9f\u0caa\u0ca1\u0cbf\u0cb8\u0cc1\u0ca4\u0ccd\u0ca4\u0ca6\u0cc6.",
+        "recommendation": "\u0ca6\u0ccd\u0cb5\u0cbf\u0ca4\u0cc0\u0caf \u0cb0\u0ccb\u0c97\u0ca8\u0cbf\u0cb0\u0ccd\u0ca3\u0caf \u0ca6\u0cc3\u0ca2\u0cc0\u0c95\u0cb0\u0ca3\u0c95\u0ccd\u0c95\u0cbe\u0c97\u0cbf \u0c88 \u0cb8\u0ccd\u0c95\u0ccd\u0caf\u0cbe\u0ca8\u0ccd \u0c85\u0ca8\u0ccd\u0ca8\u0cc1 \u0c85\u0cb0\u0ccd\u0cb9 \u0cb5\u0cc8\u0ca6\u0ccd\u0caf\u0cb0\u0cc1 \u0c85\u0ca5\u0cb5\u0cbe \u0c86\u0c82\u0c95\u0cbe\u0cb2\u0c9c\u0cbf\u0cb8\u0ccd\u0c9f\u0ccd \u0c85\u0cb5\u0cb0\u0cca\u0c82\u0ca6\u0cbf\u0c97\u0cc6 \u0cb9\u0c82\u0c9a\u0cbf\u0c95\u0cca\u0cb3\u0ccd\u0cb3\u0cbf."
+      }
+    },
+    "comments": [],
+    "pdf_path": "static/reports_pdf/MediScan_Report_d34aa9a0_en.pdf",
+    "gdrive_status": "Saved Locally (Pending Google Drive API Credentials)",
+    "drive_url": null,
+    "email_status": "Email credentials not configured in environment. Report generated & saved locally."
+  },
+  {
+    "report_id": "2c62aea2ae5342aaaf297dac9d915394",
+    "qr_token": "cf13f88d2bac482bb52a689477a2a548",
+    "timestamp": 1784871297847,
+    "patient_name": "Likhith",
+    "patient_age": "20",
+    "patient_gender": "Male",
+    "patient_email": "23501a1204@pvpsit.ac.in",
+    "last_visit_date": "2026-07-24",
+    "next_visit_date": "2026-08-23",
+    "patient_id": "1234",
+    "image_path": "static/uploads/Screenshot_2026-07-23_202600.png",
+    "cancer_type": "brain",
+    "auto_type": "brain",
+    "auto_confidence": 1.0,
+    "ensemble_type": "brain",
+    "ensemble_confidence": 1.0,
+    "consensus": true,
+    "confidence_map": {
+      "brain": 1.0,
+      "breast": 0.0,
+      "lung": 0.0,
+      "skin": 0.0
+    },
+    "quality_ok": true,
+    "quality_message": "",
+    "label": "Brain Tumor - Pituitary",
+    "confidence_pct": 63.38,
+    "risk": "Moderate",
+    "stage": "Stage II",
+    "severity_score": 68,
+    "explanation": "Model predicts Brain Tumor - Pituitary with 63.4% confidence. Image quality is acceptable for analysis. The system compared an automatic cancer type detector with individual model scores and selected brain via ensemble voting. The automatic and ensemble predictions are in agreement. Grad-CAM explains which scan regions influenced the model.",
+    "translations": {
+      "en": {
+        "explanation": "Model predicts Brain Tumor - Pituitary with 63.4% confidence. Image quality is acceptable for analysis. Grad-CAM heatmaps highlight key diagnostic features for clinical review.",
+        "recommendation": "Share this scan with a qualified physician or oncologist for secondary diagnostic confirmation."
+      },
+      "es": {
+        "explanation": "El modelo predice Brain Tumor - Pituitary con un 63.4% de confianza. La calidad de imagen es adecuada. El mapa de calor Grad-CAM destaca \u00e1reas clave para revisi\u00f3n cl\u00ednica.",
+        "recommendation": "Comparta este escaneo con un m\u00e9dico u onc\u00f3logo calificado para la confirmaci\u00f3n diagn\u00f3stica secundaria."
+      },
+      "fr": {
+        "explanation": "Le mod\u00e8le pr\u00e9dit Brain Tumor - Pituitary avec une confiance de 63.4%. La qualit\u00e9 de l'image est acceptable. La carte thermique Grad-CAM met en \u00e9vidence les zones cl\u00e9s.",
+        "recommendation": "Partagez ce scanner avec un m\u00e9decin ou un oncologue qualifi\u00e9 pour une confirmation diagnostique secondaire."
+      },
+      "de": {
+        "explanation": "Das Modell sagt Brain Tumor - Pituitary mit 63.4% Sicherheit voraus. Die Bildqualit\u00e4t ist akzeptabel. Grad-CAM-Heatmaps heben wichtige diagnostische Merkmale hervor.",
+        "recommendation": "Teilen Sie diesen Scan mit einem qualifizierten Arzt oder Onkologen zur sekund\u00e4ren Diagnosebest\u00e4tigung."
+      },
+      "hi": {
+        "explanation": "\u092e\u0949\u0921\u0932 63.4% \u0938\u091f\u0940\u0915\u0924\u093e \u0915\u0947 \u0938\u093e\u0925 Brain Tumor - Pituitary \u0915\u093e \u0905\u0928\u0941\u092e\u093e\u0928 \u0932\u0917\u093e\u0924\u093e \u0939\u0948\u0964 \u091b\u0935\u093f \u0915\u0940 \u0917\u0941\u0923\u0935\u0924\u094d\u0924\u093e \u0935\u093f\u0936\u094d\u0932\u0947\u0937\u0923 \u0915\u0947 \u0932\u093f\u090f \u0938\u094d\u0935\u0940\u0915\u093e\u0930\u094d\u092f \u0939\u0948\u0964 \u0917\u094d\u0930\u0948\u0921-\u0938\u0940\u090f\u090f\u092e \u092a\u094d\u0930\u092d\u093e\u0935\u093f\u0924 \u0915\u094d\u0937\u0947\u0924\u094d\u0930\u094b\u0902 \u0915\u094b \u0938\u094d\u092a\u0937\u094d\u091f \u0915\u0930\u0924\u093e \u0939\u0948\u0964",
+        "recommendation": "\u0926\u094d\u0935\u093f\u0924\u0940\u092f\u0915 \u0928\u0948\u0926\u093e\u0928\u093f\u0915 \u092a\u0941\u0937\u094d\u091f\u093f \u0915\u0947 \u0932\u093f\u090f \u0907\u0938 \u0938\u094d\u0915\u0948\u0928 \u0915\u094b \u0915\u093f\u0938\u0940 \u092f\u094b\u0917\u094d\u092f \u0921\u0949\u0915\u094d\u091f\u0930 \u092f\u093e \u0911\u0928\u094d\u0915\u094b\u0932\u0949\u091c\u093f\u0938\u094d\u091f \u0915\u0947 \u0938\u093e\u0925 \u0938\u093e\u091d\u093e \u0915\u0930\u0947\u0902\u0964"
+      },
+      "te": {
+        "explanation": "\u0c2e\u0c4b\u0c21\u0c32\u0c4d 63.4% \u0c16\u0c1a\u0c4d\u0c1a\u0c3f\u0c24\u0c24\u0c4d\u0c35\u0c02\u0c24\u0c4b Brain Tumor - Pituitary\u0c28\u0c3f \u0c05\u0c02\u0c1a\u0c28\u0c3e \u0c35\u0c47\u0c38\u0c4d\u0c24\u0c41\u0c02\u0c26\u0c3f. \u0c35\u0c3f\u0c36\u0c4d\u0c32\u0c47\u0c37\u0c23\u0c15\u0c41 \u0c07\u0c2e\u0c47\u0c1c\u0c4d \u0c28\u0c3e\u0c23\u0c4d\u0c2f\u0c24 \u0c2c\u0c3e\u0c17\u0c41\u0c02\u0c26\u0c3f. \u0c17\u0c4d\u0c30\u0c3e\u0c21\u0c4d-\u0c38\u0c3f\u0c0e\u0c0e\u0c2e\u0c4d \u0c35\u0c3f\u0c1c\u0c41\u0c35\u0c32\u0c48\u0c1c\u0c30\u0c4d \u0c2a\u0c4d\u0c30\u0c2d\u0c3e\u0c35\u0c3f\u0c24 \u0c2a\u0c4d\u0c30\u0c3e\u0c02\u0c24\u0c3e\u0c32\u0c28\u0c41 \u0c38\u0c4d\u0c2a\u0c37\u0c4d\u0c1f\u0c02\u0c17\u0c3e \u0c35\u0c3f\u0c35\u0c30\u0c3f\u0c38\u0c4d\u0c24\u0c41\u0c02\u0c26\u0c3f.",
+        "recommendation": "\u0c30\u0c46\u0c02\u0c21\u0c35 \u0c35\u0c48\u0c26\u0c4d\u0c2f \u0c05\u0c2d\u0c3f\u0c2a\u0c4d\u0c30\u0c3e\u0c2f\u0c02 \u0c2e\u0c30\u0c3f\u0c2f\u0c41 \u0c28\u0c3f\u0c30\u0c4d\u0c27\u0c3e\u0c30\u0c23 \u0c15\u0c4b\u0c38\u0c02 \u0c08 \u0c38\u0c4d\u0c15\u0c3e\u0c28\u0c4d\u200c\u0c28\u0c41 \u0c05\u0c30\u0c4d\u0c39\u0c24 \u0c15\u0c32\u0c3f\u0c17\u0c3f\u0c28 \u0c35\u0c48\u0c26\u0c4d\u0c2f\u0c41\u0c21\u0c3f\u0c15\u0c3f \u0c1a\u0c42\u0c2a\u0c3f\u0c02\u0c1a\u0c02\u0c21\u0c3f."
+      },
+      "ta": {
+        "explanation": "\u0bae\u0bbe\u0b9f\u0bb2\u0bcd 63.4% \u0ba4\u0bc1\u0bb2\u0bcd\u0bb2\u0bbf\u0baf\u0ba4\u0bcd\u0ba4\u0bc1\u0b9f\u0ba9\u0bcd Brain Tumor - Pituitary \u0b95\u0ba3\u0bbf\u0ba4\u0bcd\u0ba4\u0bc1\u0bb3\u0bcd\u0bb3\u0ba4\u0bc1. \u0baa\u0b9f\u0ba4\u0bcd\u0ba4\u0bbf\u0ba9\u0bcd \u0ba4\u0bb0\u0bae\u0bcd \u0baa\u0bcb\u0ba4\u0bc1\u0bae\u0bbe\u0ba9\u0ba4\u0bc1. \u0b95\u0bbf\u0bb0\u0bbe\u0b9f\u0bcd-\u0b9a\u0bbf\u0b8f\u0b8e\u0bae\u0bcd \u0bb5\u0bbf\u0bb5\u0bb0\u0bbf\u0baa\u0bcd\u0baa\u0bbe\u0ba9\u0bcd \u0bae\u0bc1\u0b95\u0bcd\u0b95\u0bbf\u0baf \u0baa\u0b95\u0bc1\u0ba4\u0bbf\u0b95\u0bb3\u0bc8 \u0ba4\u0bc6\u0bb3\u0bbf\u0bb5\u0bbe\u0b95\u0b95\u0bcd \u0b95\u0bbe\u0b9f\u0bcd\u0b9f\u0bc1\u0b95\u0bbf\u0bb1\u0ba4\u0bc1.",
+        "recommendation": "\u0b87\u0bb0\u0ba3\u0bcd\u0b9f\u0bbe\u0bae\u0bcd \u0b95\u0b9f\u0bcd\u0b9f \u0bae\u0bb0\u0bc1\u0ba4\u0bcd\u0ba4\u0bc1\u0bb5 \u0b89\u0bb1\u0bc1\u0ba4\u0bbf\u0baa\u0bcd\u0baa\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4\u0bb2\u0bc1\u0b95\u0bcd\u0b95\u0bc1 \u0b87\u0ba8\u0bcd\u0ba4 \u0bb8\u0bcd\u0b95\u0bc7\u0ba9\u0bc8 \u0ba4\u0b95\u0bc1\u0ba4\u0bbf\u0baf\u0bc1\u0bb3\u0bcd\u0bb3 \u0bae\u0bb0\u0bc1\u0ba4\u0bcd\u0ba4\u0bc1\u0bb5\u0bb0\u0bbf\u0b9f\u0bae\u0bcd \u0baa\u0b95\u0bbf\u0bb0\u0bb5\u0bc1\u0bae\u0bcd."
+      },
+      "ar": {
+        "explanation": "\u064a\u062a\u0648\u0642\u0639 \u0627\u0644\u0646\u0645\u0648\u0630\u062c Brain Tumor - Pituitary \u0628\u0646\u0633\u0628\u0629 \u062f\u0642\u0629 \u062a\u0635\u0644 \u0625\u0644\u0649 63.4%. \u062c\u0648\u062f\u0629 \u0627\u0644\u0635\u0648\u0631\u0629 \u0635\u0627\u0644\u062d\u0629 \u0644\u0644\u062a\u062d\u0644\u064a\u0644. \u062a\u0648\u0636\u062d \u0627\u0644\u062e\u0631\u064a\u0637\u0629 \u0627\u0644\u062d\u0631\u0627\u0631\u064a\u0629 Grad-CAM \u0627\u0644\u0645\u0646\u0627\u0637\u0642 \u0627\u0644\u0623\u0643\u062b\u0631 \u062a\u0623\u062b\u064a\u0631\u0627\u064b.",
+        "recommendation": "\u064a\u0631\u062c\u0649 \u0645\u0634\u0627\u0631\u0643\u0629 \u0647\u0630\u0627 \u0627\u0644\u0641\u062d\u0635 \u0645\u0639 \u0637\u0628\u064a\u0628 \u0623\u0648 \u0623\u062e\u0635\u0627\u0626\u064a \u0623\u0648\u0631\u0627\u0645 \u0645\u0624\u0647\u0644 \u0644\u0644\u062d\u0635\u0648\u0644 \u0639\u0644\u0649 \u062a\u0623\u0643\u064a\u062f \u062a\u0634\u062e\u064a\u0635\u064a \u062b\u0627\u0646\u064d."
+      }
+    },
+    "comments": [],
+    "pdf_path": "static/reports_pdf/MediScan_Report_2c62aea2_en.pdf",
+    "gdrive_status": "Saved Locally (Pending Google Drive API Credentials)",
+    "drive_url": null,
+    "email_status": "Email credentials not configured in environment. Report generated & saved locally."
+  },
+  {
+    "report_id": "82c6523fa2b8468196fa6931c933877f",
+    "qr_token": "73d2b6d2913b411e87c79d3453f7a87a",
+    "timestamp": 1784870588366,
+    "patient_name": "Likhith",
+    "patient_age": "20",
+    "patient_gender": "Male",
+    "patient_email": "23501a1204@pvpsit.ac.in",
+    "last_visit_date": "2026-07-24",
+    "next_visit_date": "2027-01-20",
+    "report_language": "en",
+    "patient_id": "1234",
+    "image_path": "static/uploads/Screenshot_2026-07-24_092530.png",
+    "cancer_type": "breast",
+    "auto_type": "breast",
+    "auto_confidence": 0.9942500591278076,
+    "ensemble_type": "breast",
+    "ensemble_confidence": 0.9942500591278076,
+    "consensus": true,
+    "confidence_map": {
+      "brain": 2.0635923192457994e-06,
+      "breast": 0.9942500591278076,
+      "lung": 2.6202301420030554e-15,
+      "skin": 0.005747910588979721
+    },
+    "quality_ok": true,
+    "quality_message": "",
+    "label": "Breast Cancer - Malignant",
+    "confidence_pct": 58.57,
+    "risk": "Low",
+    "stage": "Stage II",
+    "severity_score": 64,
+    "explanation": "Model predicts Breast Cancer - Malignant with 58.6% confidence. Image quality is acceptable for analysis. The system compared an automatic cancer type detector with individual model scores and selected breast via ensemble voting. The automatic and ensemble predictions are in agreement. Grad-CAM explains which scan regions influenced the model.",
+    "comments": [],
+    "pdf_path": "static/reports_pdf/MediScan_Report_82c6523f_en.pdf",
+    "gdrive_status": "Saved Locally (Pending Google Drive API Credentials)",
+    "drive_url": null,
+    "email_status": "Email credentials not configured in environment. Report generated & saved locally."
+  },
+  {
+    "report_id": "0907528957594de7a4a92e47d80132a7",
+    "qr_token": "a28b2e7d20924017b7ef0eabbb36fcff",
+    "timestamp": 1784870437016,
+    "patient_name": "Likhith",
+    "patient_age": "20",
+    "patient_gender": "Male",
+    "patient_email": "23501a1204@pvpsit.ac.in",
+    "last_visit_date": "2026-07-24",
+    "next_visit_date": "2027-01-20",
+    "report_language": "te",
+    "patient_id": "1234",
+    "image_path": "static/uploads/Screenshot_2026-07-24_092530.png",
+    "cancer_type": "breast",
+    "auto_type": "breast",
+    "auto_confidence": 0.9942500591278076,
+    "ensemble_type": "breast",
+    "ensemble_confidence": 0.9942500591278076,
+    "consensus": true,
+    "confidence_map": {
+      "brain": 2.0635923192457994e-06,
+      "breast": 0.9942500591278076,
+      "lung": 2.6202301420030554e-15,
+      "skin": 0.005747910588979721
+    },
+    "quality_ok": true,
+    "quality_message": "",
+    "label": "Breast Cancer - Malignant",
+    "confidence_pct": 58.57,
+    "risk": "Low",
+    "stage": "Stage II",
+    "severity_score": 64,
+    "explanation": "Model predicts Breast Cancer - Malignant with 58.6% confidence. Image quality is acceptable for analysis. The system compared an automatic cancer type detector with individual model scores and selected breast via ensemble voting. The automatic and ensemble predictions are in agreement. Grad-CAM explains which scan regions influenced the model.",
+    "comments": [],
+    "pdf_path": "static/reports_pdf/MediScan_Report_09075289_te.pdf",
+    "gdrive_status": "Saved Locally (Pending Google Drive API Credentials)",
+    "drive_url": null,
+    "email_status": "Email credentials not configured in environment. Report generated & saved locally."
+  },
+  {
+    "report_id": "7e35cacf452b48a7958d09b193013894",
+    "qr_token": "3757027fc6394c979986d1be28abb197",
+    "timestamp": 1784870151958,
+    "patient_name": "Likhith",
+    "patient_age": "20",
+    "patient_gender": "Male",
+    "patient_email": "23501a1204@pvpsit.ac.in",
+    "last_visit_date": "2026-07-24",
+    "next_visit_date": "2027-01-20",
+    "report_language": "hi",
+    "patient_id": "1234",
+    "image_path": "static/uploads/Screenshot_2026-07-24_092530.png",
+    "cancer_type": "breast",
+    "auto_type": "breast",
+    "auto_confidence": 0.9942500591278076,
+    "ensemble_type": "breast",
+    "ensemble_confidence": 0.9942500591278076,
+    "consensus": true,
+    "confidence_map": {
+      "brain": 2.0635923192457994e-06,
+      "breast": 0.9942500591278076,
+      "lung": 2.6202301420030554e-15,
+      "skin": 0.005747910588979721
+    },
+    "quality_ok": true,
+    "quality_message": "",
+    "label": "Breast Cancer - Malignant",
+    "confidence_pct": 58.57,
+    "risk": "Low",
+    "stage": "Stage II",
+    "severity_score": 64,
+    "explanation": "Model predicts Breast Cancer - Malignant with 58.6% confidence. Image quality is acceptable for analysis. The system compared an automatic cancer type detector with individual model scores and selected breast via ensemble voting. The automatic and ensemble predictions are in agreement. Grad-CAM explains which scan regions influenced the model.",
+    "comments": [],
+    "pdf_path": "static/reports_pdf/MediScan_Report_7e35cacf_te.pdf",
+    "gdrive_status": "Saved Locally (Pending Google Drive API Credentials)",
+    "drive_url": null,
+    "email_status": "Email credentials not configured in environment. Report generated & saved locally."
+  },
+  {
+    "report_id": "48fa9ab2a56f4fe7860c5fd736abd361",
+    "qr_token": "150c02ae8fc14c64b239303ae87d8ee9",
+    "timestamp": 1784868208998,
+    "patient_name": "Likhith",
+    "patient_age": "20",
+    "patient_gender": "Male",
+    "patient_email": "23501a1204@pvpsit.ac.in",
+    "last_visit_date": "2026-07-24",
+    "next_visit_date": "2027-01-20",
+    "report_language": "te",
+    "patient_id": "1234",
+    "image_path": "static/uploads/Screenshot_2026-07-24_092530.png",
+    "cancer_type": "breast",
+    "auto_type": "breast",
+    "auto_confidence": 0.9942500591278076,
+    "ensemble_type": "breast",
+    "ensemble_confidence": 0.9942500591278076,
+    "consensus": true,
+    "confidence_map": {
+      "brain": 2.0635923192457994e-06,
+      "breast": 0.9942500591278076,
+      "lung": 2.6202301420030554e-15,
+      "skin": 0.005747910588979721
+    },
+    "quality_ok": true,
+    "quality_message": "",
+    "label": "Breast Cancer - Malignant",
+    "confidence_pct": 58.57,
+    "risk": "Low",
+    "stage": "Stage II",
+    "severity_score": 64,
+    "explanation": "Model predicts Breast Cancer - Malignant with 58.6% confidence. Image quality is acceptable for analysis. The system compared an automatic cancer type detector with individual model scores and selected breast via ensemble voting. The automatic and ensemble predictions are in agreement. Grad-CAM explains which scan regions influenced the model.",
+    "comments": [],
+    "pdf_path": "static/reports_pdf/MediScan_Report_48fa9ab2_te.pdf",
+    "gdrive_status": "Saved Locally (Pending Google Drive API Credentials)",
+    "drive_url": null,
+    "email_status": "Email credentials not configured in environment. Report generated & saved locally."
+  },
+  {
+    "report_id": "c41847f9f4fa4bcbb6af1f06bf202dad",
+    "qr_token": "ed86655c4060485ba19142f7602acc95",
+    "timestamp": 1784866568367,
+    "patient_name": "Likhith",
+    "patient_age": "20",
+    "patient_gender": "Male",
+    "patient_email": "23501a1204@pvpsit.ac.in",
+    "last_visit_date": "2026-07-24",
+    "next_visit_date": "2027-01-20",
+    "patient_id": "1234",
+    "image_path": "static/uploads/Screenshot_2026-07-24_092530.png",
+    "cancer_type": "breast",
+    "auto_type": "breast",
+    "auto_confidence": 0.9942500591278076,
+    "ensemble_type": "breast",
+    "ensemble_confidence": 0.9942500591278076,
+    "consensus": true,
+    "confidence_map": {
+      "brain": 2.06361573873437e-06,
+      "breast": 0.9942500591278076,
+      "lung": 2.620239882881949e-15,
+      "skin": 0.00574788311496377
+    },
+    "quality_ok": true,
+    "quality_message": "",
+    "label": "Breast Cancer - Malignant",
+    "confidence_pct": 58.57,
+    "risk": "Low",
+    "stage": "Stage II",
+    "severity_score": 64,
+    "explanation": "Model predicts Breast Cancer - Malignant with 58.6% confidence. Image quality is acceptable for analysis. The system compared an automatic cancer type detector with individual model scores and selected breast via ensemble voting. The automatic and ensemble predictions are in agreement. Grad-CAM explains which scan regions influenced the model.",
+    "comments": [],
+    "pdf_path": "static/reports_pdf/MediScan_Report_c41847f9.pdf",
+    "gdrive_status": "Saved Locally (Pending Google Drive API Credentials)",
+    "drive_url": null,
+    "email_status": "Email credentials not configured in environment. Report generated & saved locally."
+  }
+]

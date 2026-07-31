@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Sign In — MediScan AI</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .login-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      backdrop-filter: var(--glass-backdrop);
+      padding: 36px 32px;
+    }
+
+    .login-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .login-brand-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #3b82f6 0%, #00f2fe 100%);
+      color: #060a17;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .login-brand h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .login-brand p {
+      font-size: 0.88rem;
+      color: var(--muted-light);
+    }
+
+    .alert-error {
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-bg);
+      border: 1px solid rgba(255, 77, 109, 0.3);
+      color: var(--danger);
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .demo-box {
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 20px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-container">
+    <div class="login-card">
+
+      <!-- Brand Header -->
+      <div class="login-brand">
+        <div class="login-brand-icon">
+          <i class="fa-solid fa-user-doctor"></i>
+        </div>
+        <h1>Doctor Access Portal</h1>
+        <p>Sign in to review patient diagnostic reports & scan history</p>
+      </div>
+
+      <!-- Error Alert -->
+      {% if error %}
+      <div class="alert-error">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span>{{ error }}</span>
+      </div>
+      {% endif %}
+
+      <!-- Quick Demo Login Banner -->
+      <div class="demo-box">
+        <div>
+          <strong style="color: var(--text); display: block;">Demo Credentials:</strong>
+          <span style="font-size: 0.78rem; color: var(--muted);">doctor@mediscan.ai / password123</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="quick-fill-btn"
+          style="padding: 6px 12px; font-size: 0.78rem;">
+          Quick Fill
+        </button>
+      </div>
+
+      <!-- Login Form -->
+      <form action="/login{% if request.args.get('next') %}?next={{ request.args.get('next') }}{% endif %}"
+        method="POST">
+
+        <div class="form-group">
+          <label class="form-label" for="email"><i class="fa-solid fa-envelope"></i> Email or Username</label>
+          <input type="text" id="email" name="email" class="form-input" placeholder="doctor@mediscan.ai" required
+            autofocus />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password"><i class="fa-solid fa-lock"></i> Password</label>
+          <input type="password" id="password" name="password" class="form-input" placeholder="••••••••" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 10px;">
+          <i class="fa-solid fa-right-to-bracket"></i> Sign In to Dashboard
+        </button>
+
+      </form>
+
+      <div style="text-align: center; margin-top: 24px; border-top: 1px solid var(--border); padding-top: 18px;">
+        <a href="/" style="color: var(--muted); font-size: 0.85rem; text-decoration: none;">
+          <i class="fa-solid fa-arrow-left"></i> Return to Patient Diagnostic Portal
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const quickFillBtn = document.getElementById('quick-fill-btn');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+
+    quickFillBtn.addEventListener('click', () => {
+      emailInput.value = 'doctor@mediscan.ai';
+      passwordInput.value = 'password123';
+      emailInput.focus();
+    });
+  </script>
+</body>
+
+</html>

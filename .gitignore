@@ -1,0 +1,28 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables & secrets
+.env
+*.env
+
+# Runtime user uploads and generated reports
+static/uploads/*
+!static/uploads/.gitkeep
+static/reports_pdf/*
+!static/reports_pdf/.gitkeep
+
+# Temporary test PDF files
+test_*.pdf
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Virtual environments
+venv/
+.venv/
+env/
